@@ -4,103 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>רופא ליוצר</title>
-<meta name="description" content="סדנה במרכז הרפואי: המצגת, הפרומפטים, 18 טיפים ודוגמאות חיות.">
+<meta name="description" content="המצגת, הפרומפטים, 18 טיפים ודוגמאות חיות. הכל בנוי מנקודות.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Heebo:wght@300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Heebo:wght@300..800&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#1d3d32;--green2:#2f5a49;--sage:#557a68;--camel:#c2a383;--camel2:#d9c3a5;--clay:#b5714f;--cream:#f4eee2;--paper:#fbf7ef;--ink:#1a1714;--dim:#6d655b;--line:rgba(26,23,20,.12)}
+:root{--ink:#0e0d0b;--ink2:#17150f;--cream:#efe6d6;--dim:#a39886;--camel:#c9a77f;--clay:#d0835c;--line:rgba(239,230,214,.13)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:var(--ink);color:var(--cream);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.hero{background:var(--green);color:var(--cream);padding:56px 22px 44px;position:relative;overflow:hidden}
-.hero .in{max-width:980px;margin:0 auto;position:relative;z-index:1}
-.kick{font-weight:500;letter-spacing:.3em;font-size:12px;color:var(--camel);display:flex;align-items:center;gap:.8em}
-.kick:before{content:'';width:2.2em;height:1px;background:var(--camel)}
-h1{font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(54px,13vw,128px);line-height:.95;margin:.25em 0 .1em;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--camel2);font-weight:600}
-.lead{font-size:clamp(17px,2.4vw,22px);max-width:640px;color:#e9e1d1;margin:.6em 0 0}
-.pulse{display:block;width:100%;max-width:980px;margin:34px auto 0;height:auto}
-.pulse path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.pulse .ecg{stroke:var(--cream);stroke-width:3;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s cubic-bezier(.5,0,.3,1) .3s forwards}
-.pulse .code{fill:var(--camel2);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:120px;opacity:0;animation:fade 1.2s 2.6s forwards}
-.pulse text.lab{font-family:'Heebo';font-size:15px;fill:var(--camel);font-weight:400;letter-spacing:.12em;opacity:0;animation:fade 1s 3.2s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
-nav{position:sticky;top:0;z-index:5;background:rgba(251,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
-nav a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;color:var(--green)}
-nav a:hover{background:var(--cream)}
-main{max-width:980px;margin:0 auto;padding:0 20px 60px}
-section{padding:54px 0 10px;border-bottom:1px solid var(--line)}
-section:last-of-type{border:0}
-.num{font-family:'Fraunces';font-style:italic;color:var(--clay);font-size:18px}
-h2{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:.1em 0 .25em;color:var(--green)}
-h2 em{font-style:normal;color:var(--clay)}
-.intro{font-size:18px;color:var(--dim);max-width:680px;margin:0 0 26px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 18px 40px -30px rgba(29,61,50,.45)}
-.card h3{font-family:'Frank Ruhl Libre';font-weight:600;font-size:25px;margin:0 0 4px;color:var(--ink)}
+#dots{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+.sec{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;min-height:100vh}
+.txt{padding:18vh 0 12vh}
+.stage{position:sticky;top:10vh;height:80vh}
+.hero{align-items:center}
+.hero .txt{padding:0}
+.hero .stage{position:relative;top:0;height:84vh}
+.kick{font:500 12px 'Heebo';letter-spacing:.32em;color:var(--camel);display:flex;align-items:center;gap:.9em}
+.kick:before{content:'';width:2.4em;height:1px;background:var(--camel)}
+h1{font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(58px,8.4vw,132px);line-height:.92;margin:.22em 0 .18em;letter-spacing:-.015em}
+h1 em,h2 em{font-style:normal;color:var(--camel)}
+.lead{font-size:clamp(17px,1.6vw,22px);max-width:30em;color:var(--dim);margin:0}
+.lead b{color:var(--cream);font-weight:400}
+.scroll{margin-top:5vh;font:400 12px 'JetBrains Mono';letter-spacing:.2em;color:var(--dim)}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,13,11,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:9px 16px;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:400;padding:7px 13px;border-radius:999px;color:var(--dim);transition:.25s}
+nav a.on,nav a:hover{color:var(--ink);background:var(--camel)}
+.num{font:italic 300 20px 'Fraunces';color:var(--clay)}
+h2{font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(38px,4.6vw,66px);line-height:1;margin:.12em 0 .32em}
+.intro{font-size:18px;color:var(--dim);max-width:34em;margin:0 0 26px}
+.card{background:rgba(23,21,15,.82);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px;backdrop-filter:blur(3px)}
+.card h3{font-family:'Frank Ruhl Libre';font-weight:500;font-size:25px;margin:0 0 4px}
 .card .meta{font-size:15px;color:var(--dim);margin:0 0 14px}
-.btn{display:inline-flex;align-items:center;gap:.5em;border:0;border-radius:999px;padding:12px 22px;font:500 16px 'Heebo';cursor:pointer;text-decoration:none;background:var(--green);color:var(--cream);transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-1px);background:var(--green2)}
-.btn.camel{background:var(--camel);color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn{display:inline-flex;align-items:center;gap:.5em;border:0;border-radius:999px;padding:12px 22px;font:500 16px 'Heebo';cursor:pointer;text-decoration:none;background:var(--camel);color:var(--ink);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:#dcbc93}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(239,230,214,.35)}
 .btn.done{background:var(--clay);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-pre.prompt{white-space:pre-wrap;font:400 15.5px/1.75 'Heebo';background:var(--cream);border-radius:14px;padding:18px 20px;margin:0;max-height:340px;overflow:auto;border:1px solid rgba(194,163,131,.35);position:relative}
+pre.prompt{white-space:pre-wrap;font:300 15.5px/1.8 'Heebo';background:rgba(8,7,6,.7);color:#e2d8c6;border-radius:14px;padding:18px 20px;margin:0;max-height:300px;overflow:auto;border:1px solid var(--line)}
 pre.prompt.open{max-height:none}
-pre .h{font-weight:700;color:var(--green);display:block;margin-top:.5em}
+pre .h{font-weight:600;color:var(--camel);display:block;margin-top:.6em}
 pre .h:first-child{margin-top:0}
 pre .h i{font-style:normal;font-family:'JetBrains Mono';font-size:.85em;color:var(--clay);margin-left:.35em}
 .snips{display:grid;gap:12px}
-.snip{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.snip{display:flex;gap:14px;align-items:flex-start;background:rgba(23,21,15,.82);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .snip .t{flex:1}
-.snip .t b{display:block;font-weight:500;color:var(--green);font-size:14px;letter-spacing:.04em;margin-bottom:2px}
+.snip .t b{display:block;font-weight:500;color:var(--camel);font-size:13px;letter-spacing:.08em;margin-bottom:3px}
 .snip .t q{display:block;font-size:17px;line-height:1.55;quotes:none}
-.cp{flex:none;border:1px solid var(--camel);background:transparent;color:var(--ink);border-radius:999px;font:500 13px 'Heebo';padding:7px 13px;cursor:pointer}
+.cp{flex:none;border:1px solid rgba(201,167,127,.6);background:transparent;color:var(--cream);border-radius:999px;font:400 13px 'Heebo';padding:7px 13px;cursor:pointer}
 .cp.done{background:var(--clay);border-color:var(--clay);color:#fff}
-.steps6{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 18px}
-.steps6 div{background:var(--cream);border-radius:14px;padding:12px 14px}
-.steps6 div.c{background:#efe3d2}
-.steps6 span{font-family:'Fraunces';font-style:italic;color:var(--clay)}
-.steps6 b{display:block;font-family:'Frank Ruhl Libre';font-weight:600;font-size:19px}
-.steps6 small{font-size:13.5px;color:var(--dim);line-height:1.45;display:block}
-.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.ex a.tile{display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--green);color:var(--cream);border:1px solid var(--line)}
-.ex img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.ex .cap{padding:14px 18px 18px}
-.ex .cap b{display:block;font-family:'Frank Ruhl Libre';font-size:24px;font-weight:500}
-.ex .cap span{font-size:15px;color:#d9cfbd}
-.rule{border-right:3px solid var(--clay);padding:4px 16px 4px 0;margin:14px 0;font-size:17px}
-.rule b{color:var(--green);font-weight:600}
-footer{background:var(--green);color:var(--camel2);text-align:center;padding:34px 20px;font-size:15px}
-footer b{font-family:'Frank Ruhl Libre';font-weight:500;font-size:22px;color:var(--cream);display:block}
-.note{font-size:14px;color:var(--dim);margin-top:10px}
+.steps6{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.steps6 div{background:rgba(23,21,15,.82);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps6 div.c{border-color:rgba(201,167,127,.4)}
+.steps6 span{font:italic 300 15px 'Fraunces';color:var(--clay)}
+.steps6 b{display:block;font-family:'Frank Ruhl Libre';font-weight:500;font-size:20px}
+.steps6 small{font-size:14px;color:var(--dim);line-height:1.45;display:block}
+.who{font-size:14px;color:var(--dim);margin:0 0 8px}.who b{color:var(--camel);font-weight:500}
+.ex{display:grid;gap:16px}
+.tile{display:grid;grid-template-columns:44% 1fr;text-decoration:none;border-radius:18px;overflow:hidden;background:rgba(23,21,15,.85);border:1px solid var(--line);transition:border-color .3s}
+.tile:hover{border-color:var(--camel)}
+.tile canvas{width:100%;height:100%;min-height:150px;display:block;background:#080706}
+.tile .cap{padding:16px 18px}
+.tile .cap b{display:block;font-family:'Frank Ruhl Libre';font-size:24px;font-weight:500}
+.tile .cap span{font-size:15px;color:var(--dim)}
+.tile .cap i{display:block;font:normal 400 12px 'JetBrains Mono';color:var(--camel);margin-top:8px;letter-spacing:.08em}
+.rule{border-right:2px solid var(--clay);padding:4px 16px 4px 0;margin:16px 0;font-size:17px;color:#d9cfbe}
+.rule b{color:var(--cream);font-weight:500}
+.note{font-size:14px;color:var(--dim);margin-top:12px}
+.end{min-height:92vh}
+.end .txt{padding-top:24vh}
+.sig{font:italic 300 18px 'Fraunces';color:var(--camel);margin-top:22px}
+.sig span{font-family:'Heebo';font-style:normal;color:var(--dim);font-size:15px;display:block}
+@media (max-width:860px){
+ .sec{grid-template-columns:1fr;gap:0;min-height:0;padding:0 18px}
+ .stage,.hero .stage{position:relative;top:0;height:min(92vw,62vh);order:-1;margin-top:6vh}
+ .hero{min-height:100svh;align-content:center}
+ .hero .stage{height:min(96vw,52vh);margin-top:3vh}
+ .txt{padding:2vh 0 8vh}
+ .end .txt{padding-top:2vh}
+ .tile{grid-template-columns:1fr}.tile canvas{aspect-ratio:16/10;height:auto}
+ .steps6{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="in">
-  <div class="kick">סדנה במרכז הרפואי</div>
-  <h1>רופא <em>ליוצר</em></h1>
-  <p class="lead">אתם פוגשים את הכאב כל יום, ויודעים מה המטופלים יצטרכו מחר. כאן יש כל מה שצריך כדי להתחיל לבנות את זה: המצגת, הפרומפטים, הטיפים והדוגמאות.</p>
-  <svg class="pulse" viewBox="0 0 980 190" aria-hidden="true">
-    <path class="ecg" d="M970 110 L880 110 Q868 92 856 110 L842 110 L836 124 L826 22 L814 150 L806 110 L770 110 Q748 80 726 110 L640 110 Q628 92 616 110 L602 110 L596 124 L586 22 L574 150 L566 110 L530 110 Q508 80 486 110 L410 110"/>
-    <text class="code" x="400" y="150" text-anchor="end" direction="ltr">&lt;/&gt;</text>
-    <text class="lab" x="840" y="182" text-anchor="middle">הדופק</text>
-    <text class="lab" x="300" y="182" text-anchor="middle">הקוד</text>
-  </svg>
-</div></header>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="sec hero" id="top">
+  <div class="txt">
+    <div class="kick">סדנה במרכז הרפואי</div>
+    <h1>רופא<br><em>ליוצר</em></h1>
+    <p class="lead">אתם פוגשים את הכאב כל יום, ויודעים מה המטופלים יצטרכו מחר. <b>עכשיו אתם יכולים גם לבנות את זה.</b> כאן יש הכל: המצגת, הפרומפטים, הטיפים והדוגמאות.</p>
+    <div class="scroll">↓ גללו · כל מה שזז כאן עשוי מנקודות</div>
+  </div>
+  <div class="stage" data-f="pulse"></div>
+</header>
 <nav><div class="in">
   <a href="#deck">המצגת</a><a href="#prompts">פרומפטים</a><a href="#talk">ממשיכים לדבר</a><a href="#structure">6 שלבים</a><a href="#tips">18 טיפים</a><a href="#examples">דוגמאות</a><a href="#rules">אחריות</a>
 </div></nav>
-<main>
-  <section id="deck">
-    <div class="num">01</div><h2>המצגת</h2>
-    <p class="intro">ממשתמשים ליוצרים: חמשת העקרונות, וייב קוד, וסדנה מעשית. כל שקף בנוי בקוד מנקודות.</p>
-    <div class="row"><a class="btn" href="deck.html">פתחו את המצגת ←</a></div>
-    <p class="note">הכי טוב במחשב, במסך מלא (מקש F). מעבר בין שקפים: רווח, חיצים או לחיצה.</p>
-  </section>
 
-  <section id="prompts">
+<section class="sec" id="deck">
+  <div class="txt">
+    <div class="num">01</div><h2>המצגת</h2>
+    <p class="intro">ממשתמשים ליוצרים: חמשת העקרונות, וייב קוד, והסדנה המעשית. כמו הדף הזה, כל שקף בנוי בקוד מאלפי נקודות.</p>
+    <div class="row"><a class="btn" href="deck.html">פתחו את המצגת ←</a></div>
+    <p class="note">הכי טוב במחשב, במסך מלא (מקש F). רווח, חיצים או לחיצה מעבירים שקף.</p>
+  </div>
+  <div class="stage" data-f="glass"></div>
+</section>
+
+<section class="sec" id="prompts">
+  <div class="txt">
     <div class="num">02</div><h2>הפרומפטים <em>המוכנים</em></h2>
     <p class="intro">פתחו Gemini (מודל Pro), ChatGPT (המודל המתקדם ביותר) או Claude (Opus 5.5), בחרו חשיבה גבוהה, העתיקו והדביקו. אפשר להחליף את הנושא לרשתית או לסרטן השד.</p>
     <div class="card"><h3>לומדה: שיחה עם מטופל מהסס</h3><p class="meta">למתמחים באונקולוגיה: איך לנהל שיחה עם מטופלים שמהססים, דוחים או מסרבים לבדיקות.</p><pre class="prompt" id="p0"><span class="h"><i>##</i>משימה</span>
@@ -162,12 +178,14 @@ footer b{font-family:'Frank Ruhl Libre';font-weight:500;font-size:22px;color:var
 <span class="h"><i>##</i>טכני</span>
 - קובץ אחד, עובד על טאבלט במרפאה ובטלפון.
 - כפתור מעבר [אנגלית/עברית] עם RTL.</pre><div class="row"><button class="btn" data-copy="1">העתיקו את הפרומפט</button><button class="btn ghost" data-more="p1">הצג הכל</button></div></div>
-    
-  </section>
+  </div>
+  <div class="stage" data-f="page"></div>
+</section>
 
-  <section id="talk">
-    <div class="num">03</div><h2>ואז ממשיכים <em>לדבר</em> איתו</h2>
-    <p class="intro">אל תצפו לתוצאה מושלמת בניסיון הראשון. קראו, תקנו, בקשו גרסה נוספת וחדדו, כמו עבודה עם עמית על טיוטה.</p>
+<section class="sec" id="talk">
+  <div class="txt">
+    <div class="num">03</div><h2>ואז ממשיכים <em>לדבר</em></h2>
+    <p class="intro">אל תצפו לתוצאה מושלמת בניסיון הראשון. קראו, תקנו, בקשו גרסה נוספת, כמו עבודה עם עמית על טיוטה.</p>
     <div class="snips">
       <div class="snip"><div class="t"><b>לפני שהוא מתחיל</b><q>לפני שאתה מתחיל, שאל אותי עד חמש שאלות שיעזרו לך לדייק. חכה לתשובות שלי, ורק אחר כך כתוב.</q></div><button class="cp">העתקה</button></div>
       <div class="snip"><div class="t"><b>קודם תוכנית</b><q>לפני כתיבת הקוד, תן לי תוכנית קצרה של המבנה.</q></div><button class="cp">העתקה</button></div>
@@ -175,54 +193,273 @@ footer b{font-family:'Frank Ruhl Libre';font-weight:500;font-size:22px;color:var
       <div class="snip"><div class="t"><b>לפני שמשתמשים</b><q>קרא את הדף הזה כאילו אתה מטופל שקורא אותו בפעם הראשונה. מה לא ברור? מה עלול להבהיל? הצע תיקונים.</q></div><button class="cp">העתקה</button></div>
       <div class="snip"><div class="t"><b>עובדות</b><q>אל תמציא מחקרים, מספרים או הנחיות קליניות. אם חסר לך מידע, כתוב במפורש שחסר.</q></div><button class="cp">העתקה</button></div>
     </div>
-  </section>
+  </div>
+  <div class="stage" data-f="talk"></div>
+</section>
 
-  <section id="structure">
+<section class="sec" id="structure">
+  <div class="txt">
     <div class="num">04</div><h2>מבנה הפרומפט: <em>6 שלבים</em></h2>
     <p class="intro">במקום בקשה עמומה, בונים עולם. קודם חושבים עם האדריכל, אחר כך בונים עם הקבלן.</p>
+    <p class="who"><b>האדריכל</b> · 01–03</p>
     <div class="steps6">
       <div><span>01</span><b>הקשר</b><small>מי המשתמש, מה המצב שלו, ומה הכאב המרכזי.</small></div>
-      <div><span>02</span><b>מטרה מעמיקה</b><small>מה לאפשר, לא רק מה לעשות. לפתור את הבעיה משורשה.</small></div>
+      <div><span>02</span><b>מטרה מעמיקה</b><small>מה לאפשר, לא רק מה לעשות.</small></div>
       <div><span>03</span><b>חוויה</b><small>איזו הרגשה, זרימה ואווירה. המסע הרגשי.</small></div>
-      <div class="c"><span>04</span><b>מסכים</b><small>ממשק, פריסה, אלמנטים ויזואליים והיררכיית מידע.</small></div>
-      <div class="c"><span>05</span><b>כפתורים</b><small>אינטראקציות, פעולות, משוב וקריאה לפעולה.</small></div>
+      <div class="c"><span>04</span><b>מסכים</b><small>ממשק, פריסה והיררכיית מידע.</small></div>
+      <div class="c"><span>05</span><b>כפתורים</b><small>אינטראקציות, פעולות, משוב.</small></div>
       <div class="c"><span>06</span><b>הצעד הבא</b><small>"לפני כתיבת הקוד, תן לי תוכנית קצרה של המבנה."</small></div>
     </div>
-  </section>
+    <p class="who" style="margin-top:10px"><b>הקבלן</b> · 04–06</p>
+  </div>
+  <div class="stage" data-f="six"></div>
+</section>
 
-  <section id="tips">
+<section class="sec" id="tips">
+  <div class="txt">
     <div class="num">05</div><h2>18 טיפים לכתיבת <em>פרומפטים</em></h2>
-    <p class="intro">בוחרים את הכלי, כותבים את הפרומפט, עובדים בשיחה, תוצרים ויזואליים, ובודקים לפני שמשתמשים.</p>
-    <div class="row"><a class="btn camel" href="tips.html">פתחו את 18 הטיפים ←</a><a class="btn ghost" href="tips.html" download="טיפים לכתיבת פרומפטים - רופא ליוצר.html">הורידו את הקובץ</a></div>
-  </section>
+    <p class="intro">בוחרים את הכלי, כותבים את הפרומפט, עובדים בשיחה, מבקשים תוצרים ויזואליים, ובודקים לפני שמשתמשים.</p>
+    <div class="row"><a class="btn" href="tips.html">פתחו את 18 הטיפים ←</a><a class="btn ghost" href="tips.html" download="טיפים לכתיבת פרומפטים - רופא ליוצר.html">הורידו את הקובץ</a></div>
+  </div>
+  <div class="stage" data-f="eighteen"></div>
+</section>
 
-  <section id="examples">
+<section class="sec" id="examples">
+  <div class="txt">
     <div class="num">06</div><h2>דוגמאות <em>חיות</em></h2>
     <p class="intro">שתי דוגמאות שנבנו בדיוק כך: פרומפט, שיחה, בדיקה.</p>
     <div class="ex">
-      <a class="tile" href="https://zozo111123.github.io/colon-journey/" target="_blank" rel="noopener"><img src="colon_poster.jpg" alt="מסע אל המעי הגס"><div class="cap"><b>מסע אל המעי הגס</b><span>הדמיה תלת־ממדית למטופלים לפני ניתוח. 8 תחנות, 360°, שפה של מטופלים.</span></div></a>
-      <a class="tile" href="https://zozo111123.github.io/oncology-talk/" target="_blank" rel="noopener"><img src="onc_poster.jpg" alt="השיחה שנשארת"><div class="cap"><b>השיחה שנשארת</b><span>לומדה לשיח באונקולוגיה: SPIKES, סימולציה עם יעל, ותגובות NURSE לרגש.</span></div></a>
+      <a class="tile" href="https://zozo111123.github.io/colon-journey/" target="_blank" rel="noopener"><canvas data-img="colon_poster.jpg" aria-label="מסע אל המעי הגס"></canvas><div class="cap"><b>מסע אל המעי הגס</b><span>הדמיה תלת־ממדית למטופלים לפני ניתוח. 8 תחנות, 360°, בשפה של מטופלים.</span><i>פתחו ←</i></div></a>
+      <a class="tile" href="https://zozo111123.github.io/oncology-talk/" target="_blank" rel="noopener"><canvas data-img="onc_poster.jpg" aria-label="השיחה שנשארת"></canvas><div class="cap"><b>השיחה שנשארת</b><span>לומדה לשיח באונקולוגיה: SPIKES, סימולציה עם יעל, ותגובות NURSE לרגש.</span><i>פתחו ←</i></div></a>
     </div>
-  </section>
+  </div>
+  <div class="stage" data-f="colon"></div>
+</section>
 
-  <section id="rules">
+<section class="sec" id="rules">
+  <div class="txt">
     <div class="num">07</div><h2>האחריות הקלינית <em>נשארת אצלכם</em></h2>
     <div class="rule"><b>בדקו עובדות ומקורות.</b> הבינה ממציאה לפעמים מחקרים, מספרים, ציטוטים ואפילו הנחיות קליניות, והם נשמעים אמינים לגמרי. כל תוכן שמגיע למטופלים עובר קודם בדיקה של רופא/ה.</div>
     <div class="rule"><b>שמרו על פרטיות המטופלים.</b> אסור להזין לבינה נתונים מזהים: שם, תעודת זהות, תאריכים מזהים או פרטי תיק. במקום זה: "מטופל בשנות השישים לחייו, אחרי ניתוח, מתלבט לגבי טיפול משלים."</div>
-  </section>
-</main>
-<footer><b>רופא ליוצר</b>פרופ׳ זוהר אליוסף · סדנאות מרופא ליוצר</footer>
+  </div>
+  <div class="stage" data-f="lock"></div>
+</section>
+
+<footer class="sec end">
+  <div class="txt">
+    <div class="kick">הסטטוסקופ · הקוד</div>
+    <h2>מרופא <em>ליוצר</em></h2>
+    <p class="intro">אתם יודעים מה המטופלים צריכים. עכשיו אתם יכולים לבנות את זה.</p>
+    <div class="sig">פרופ׳ זוהר אליוסף<span>סדנאות מרופא ליוצר</span></div>
+  </div>
+  <div class="stage" data-f="steth"></div>
+</footer>
+</div>
 <script>
 const PROMPTS = ["## משימה\nבנה לומדה אינטראקטיבית למתמחים באונקולוגיה: איך לנהל שיחה עם מטופלים שמהססים, דוחים או מסרבים לבדיקות.\n\n## הבעיה\nזה קורה כל הזמן. מטופל עם FIT חיובי לא מגיע לקולונוסקופיה. מטופל עם גוש חשוד מסרב לביופסיה. אישה עם היסטוריה משפחתית לא רוצה לשמוע על בדיקה גנטית.\nמתמחים בדרך כלל לא יודעים מה להגיד, ולכן הם מרצים או מוותרים.\n\n## מבנה\n1. פתיחה: מה הבעיה ולמה היא חשובה, קלינית ואנושית.\n2. מודל לשיחה: מודל מבוסס ספרות, שלב אחר שלב. לכל שלב ניסוחים מומלצים, וניסוחים שכדאי להימנע מהם ולמה.\n3. מה עובר על המטופל (הליבה). לכל סוג של \"לא\":\n   - מה המטופל חושב\n   - מה הוא אומר בפועל\n   - מה עומד מאחורי הסירוב: פחד, אמונה, חוויה של אדם קרוב, או חסם מעשי כמו יום עבודה\n   - מה הרופא יכול להגיד\n4. תרגול מגוון:\n   - מקרי חקר\n   - שאלות פתוחות עם תשובות לדוגמה\n   - בחירה בין תגובות, עם משוב מוסבר לכל אפשרות\n   - סימולציות שיחה מסתעפות\n   לא רק שאלות אמריקאיות.\n\n## עיצוב\n- קלאסי ומוקפד, לא תבנית. בסגנון Claude.\n- HTML אחד.\n- אנגלית כברירת מחדל, וכפתור מעבר לעברית עם RTL מלא.\n\n## עיקרון מנחה\nאמפתי וחכם. המתמח מסיים עם תחושה שהוא מבין את המטופל, ולא רק יודע מה להגיד.", "## משימה\nבנה הדמיה תלת-ממדית אינטראקטיבית שמסבירה למטופל למה הניתוח שהוא עומד לעבור חשוב. המקרה: סרטן המעי הגס וכריתה חלקית של המעי (colectomy), המקרה הקלאסי והברור ביותר להמחשה.\n\n## חוויה\n- המודל בנוי בקוד (Three.js), ללא סרטון. המטופל מסובב 360°, מתקרב ובוחר שכבות.\n- המטופל עובר בקצב שלו בין שלבים:\n  1. מעי בריא: איפה הוא בגוף ומה תפקידו.\n  2. מהפוליפ לגידול: איך גידול מתפתח בשכבות דופן המעי.\n  3. בלוטות לימפה: למה מסירים גם אותן.\n  4. הניתוח: איזה מקטע מוסר ואיך מחברים את הקצוות (אנסטומוזה).\n  5. אחרי הניתוח: המעי מתפקד, ההחלמה והמעקב.\n\n## ויזואליות\n- רינדור איכותי: תאורה רכה, חומרים אורגניים, מראה אנטומי מדויק אבל לא מבהיל. בלי דם ובלי גרפיקה קשה.\n- הגידול מובחן בבירור אך בעדינות.\n- מעברים חלקים בין השלבים.\n\n## הסבר\n- שפה פשוטה, ברמת קריאה של כיתה ח', בגוף שני וחמה.\n- לכל שלב 2 עד 3 משפטים ותווית שמופיעה בנקודה הרלוונטית במודל.\n- המסר המרכזי: ניתוח מוקדם מסיר את הגידול לפני שהוא מתפשט, ולכן הוא אחת הדרכים הטובות ביותר לריפוי.\n\n## תקווה, באחריות\n- לתת תקווה מבוססת, בלי הבטחות.\n- לציין שכל מקרה שונה, ולהפנות לשאלות לצוות המטפל.\n- להוסיף שורה: \"התוכן נבדק על ידי [שם רופא/ה]\". חובה לפני שימוש עם מטופלים.\n\n## טכני\n- קובץ אחד, עובד על טאבלט במרפאה ובטלפון.\n- כפתור מעבר [אנגלית/עברית] עם RTL."];
-function flash(b, txt) { const o = b.textContent; b.textContent = txt; b.classList.add('done'); setTimeout(() => { b.textContent = o; b.classList.remove('done'); }, 1800); }
-async function copy(text, b) {
-  try { await navigator.clipboard.writeText(text); }
-  catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-  flash(b, 'הועתק ✓');
+function flash(b,txt){const o=b.textContent;b.textContent=txt;b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1800)}
+async function copy(text,b){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}flash(b,'הועתק ✓')}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(PROMPTS[b.dataset.copy],b));
+document.querySelectorAll('.snip .cp').forEach(b=>b.onclick=()=>copy(b.parentNode.querySelector('q').textContent,b));
+document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const p=document.getElementById(b.dataset.more);p.classList.toggle('open');b.textContent=p.classList.contains('open')?'קצר':'הצג הכל'});
+
+/* ---------- the dot engine ---------- */
+const MOB = innerWidth < 860;
+const N = MOB ? 5200 : 11000;
+const cv = document.getElementById('dots'), cx = cv.getContext('2d');
+const DPR = Math.min(devicePixelRatio || 1, 2);
+let W, H;
+function resize(){ W = innerWidth; H = innerHeight; cv.width = W*DPR; cv.height = H*DPR; cv.style.width = W+'px'; cv.style.height = H+'px'; cx.setTransform(DPR,0,0,DPR,0,0); }
+resize(); addEventListener('resize', resize);
+
+const px = new Float32Array(N), py = new Float32Array(N), k = new Float32Array(N), ph = new Float32Array(N), sz = new Float32Array(N);
+for (let i=0;i<N;i++){ px[i]=Math.random()*innerWidth; py[i]=Math.random()*innerHeight; k[i]=.045+Math.random()*.075; ph[i]=Math.random()*6.283; sz[i]=Math.random()<.1?1.9:1.15; }
+const F = {};
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+
+// sample N points from a canvas; weight(r,g,b,a) -> 0..1 ; accent(r,g,b) -> bool
+function sample(c, weight, accent){
+  const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0,0,w,h).data;
+  const cum = new Float32Array(w*h); let s = 0;
+  for (let p=0,j=0;p<w*h;p++,j+=4){ const v = weight(d[j],d[j+1],d[j+2],d[j+3]); s += v>0.02?v:0; cum[p]=s; }
+  const f = {x:new Float32Array(N), y:new Float32Array(N), a:new Uint8Array(N), b:new Float32Array(N), asp:h/w};
+  let p = 0;
+  for (let i=0;i<N;i++){
+    const t = (i + rnd()) / N * s;
+    while (p < w*h-1 && cum[p] < t) p++;
+    const x = p % w, y = (p / w) | 0, j = p*4;
+    f.x[i] = (x + rnd()) / w; f.y[i] = (y + rnd()) / h;
+    f.a[i] = accent ? (accent(d[j],d[j+1],d[j+2]) ? 1 : 0) : 0;
+    f.b[i] = Math.min(1, .35 + weight(d[j],d[j+1],d[j+2],d[j+3]));
+  }
+  // shuffle so morphs flow in strands, not rows
+  for (let i=N-1;i>0;i--){ const r=(rnd()*(i+1))|0; for (const key of ['x','y','a','b']){ const tmp=f[key][i]; f[key][i]=f[key][r]; f[key][r]=tmp; } }
+  return f;
 }
-document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(PROMPTS[b.dataset.copy], b));
-document.querySelectorAll('.snip .cp').forEach(b => b.onclick = () => copy(b.parentNode.querySelector('q').textContent, b));
-document.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const p = document.getElementById(b.dataset.more); p.classList.toggle('open'); b.textContent = p.classList.contains('open') ? 'קצר' : 'הצג הכל'; });
+const lum = (r,g,b) => (0.3*r+0.59*g+0.11*b)/255;
+const painted = (r,g,b,a) => a/255;
+const isAccent = (r,g,b) => r > 150 && g < 140;
+function mk(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); return [c,g]; }
+const loadImg = src => new Promise((ok,no)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=no; im.src=src; });
+function photo(im, crop, gamma, G, ew=.9){
+  const [x0,y0,x1,y1] = crop || [0,0,1,1];
+  const sw = im.width*(x1-x0), sh = im.height*(y1-y0), w = G, h = Math.round(G*sh/sw);
+  const [c,g] = mk(w,h); g.drawImage(im, im.width*x0, im.height*y0, sw, sh, 0,0,w,h);
+  // tone + edges baked into alpha, warm pixels keep a red marker for the accent colour
+  const id = g.getImageData(0,0,w,h), d = id.data, L = new Float32Array(w*h);
+  for (let p=0;p<w*h;p++) L[p] = lum(d[p*4],d[p*4+1],d[p*4+2]);
+  const o = g.createImageData(w,h), q = o.data;
+  for (let y=0;y<h;y++) for (let x=0;x<w;x++){
+    const p = y*w+x, e = Math.abs(L[p]-L[y*w+Math.min(w-1,x+2)]) + Math.abs(L[p]-L[Math.min(h-1,y+2)*w+x]);
+    const v = Math.min(1, Math.pow(L[p],gamma)*.85 + Math.pow(Math.min(1,e*2.2),1.3)*ew);
+    const warm = d[p*4]>140 && d[p*4]>d[p*4+1]+40 && d[p*4]>d[p*4+2]+40;
+    q[p*4] = warm?255:200; q[p*4+1] = warm?60:200; q[p*4+2] = warm?40:200; q[p*4+3] = v*255;
+  }
+  g.putImageData(o,0,0);
+  return sample(c, painted, isAccent);
+}
+const W8 = '#fff', AC = '#f00';
+
+function paintPage(){ // the six-part prompt page
+  const [c,g] = mk(640,820);
+  g.strokeStyle=W8; g.lineWidth=5; g.beginPath(); g.roundRect(20,20,600,780,26); g.stroke();
+  g.direction='rtl'; g.textAlign='right';
+  const heads=['משימה','הבעיה','הקהל','החוויה','המסכים','הצעד הבא'];
+  let y=92; let s=3;
+  heads.forEach((hd,n)=>{
+    g.fillStyle=AC; g.font="700 34px Heebo"; g.fillText('## '+hd, 580, y);
+    y+=26; g.fillStyle=W8;
+    const lines = n%2?2:3;
+    for(let l=0;l<lines;l++){ s=(s*7+3)%11; const len=300+s*22 - (l==lines-1?140:0); g.fillRect(580-len, y, len, 9); y+=22; }
+    y+=36;
+  });
+  return sample(c, painted, isAccent);
+}
+function paintTalk(){
+  const [c,g] = mk(760,700);
+  g.direction='rtl'; g.textAlign='right';
+  // doctor bubble (right)
+  g.strokeStyle=W8; g.lineWidth=6; g.beginPath(); g.roundRect(250,40,480,230,40); g.stroke();
+  g.beginPath(); g.moveTo(640,268); g.lineTo(690,330); g.lineTo(590,268); g.stroke();
+  g.fillStyle=W8; g.font="700 40px Heebo"; g.fillText('שאל אותי', 690, 120); g.fillText('עד חמש שאלות.', 690, 175);
+  g.font="400 28px Heebo"; g.fillText('ורק אז תכתוב.', 690, 225);
+  // model bubble (left, accent)
+  g.strokeStyle=AC; g.beginPath(); g.roundRect(30,360,470,300,40); g.stroke();
+  g.beginPath(); g.moveTo(110,362); g.lineTo(70,300); g.lineTo(170,362); g.stroke();
+  g.fillStyle=AC; g.font="500 32px Heebo";
+  ['1. מי המטופל?','2. מה הכי מפחיד אותו?','3. כמה זמן יש לו?'].forEach((t,i)=>g.fillText(t,460,440+i*62));
+  g.fillRect(70,615,22,22); g.fillRect(110,615,22,22); g.fillRect(150,615,22,22);
+  return sample(c, painted, isAccent);
+}
+function paintSix(){
+  const [c,g] = mk(900,640);
+  const P=[[800,170],[640,300],[470,190],[430,470],[260,360],[100,480]];
+  g.setLineDash([2,14]); g.lineCap='round'; g.strokeStyle=W8; g.lineWidth=7;
+  g.beginPath(); P.forEach(([x,y],i)=> i?g.lineTo(x,y):g.moveTo(x,y)); g.stroke(); g.setLineDash([]);
+  g.textAlign='center'; g.textBaseline='middle';
+  P.forEach(([x,y],i)=>{ const col=i<3?AC:W8; g.fillStyle='#000'; g.beginPath(); g.arc(x,y,66,0,7); g.globalCompositeOperation='destination-out'; g.fill(); g.globalCompositeOperation='source-over';
+    g.strokeStyle=col; g.lineWidth=7; g.beginPath(); g.arc(x,y,66,0,7); g.stroke();
+    g.fillStyle=col; g.font="italic 400 60px Fraunces"; g.fillText('0'+(i+1), x, y+4); });
+  g.direction='rtl'; g.font="700 40px Heebo"; g.fillStyle=AC; g.fillText('האדריכל', 640, 60); g.fillStyle=W8; g.fillText('הקבלן', 260, 600);
+  return sample(c, painted, isAccent);
+}
+function paintEighteen(){
+  const [c,g] = mk(760,700);
+  g.textAlign='center'; g.textBaseline='middle'; g.fillStyle=W8; g.font="italic 600 430px Fraunces"; g.fillText('18', 380, 370);
+  g.strokeStyle=AC; g.lineWidth=9; g.lineCap='round';
+  for(let i=0;i<18;i++){ const a=-Math.PI/2+i/18*Math.PI*2, r1=318, r2=i%3?338:356; g.beginPath(); g.moveTo(380+Math.cos(a)*r1,350+Math.sin(a)*r1); g.lineTo(380+Math.cos(a)*r2,350+Math.sin(a)*r2); g.stroke(); }
+  return sample(c, painted, isAccent);
+}
+function paintLock(){
+  const [c,g] = mk(640,720);
+  g.strokeStyle=W8; g.lineWidth=46; g.beginPath(); g.arc(320,250,130,Math.PI,0); g.lineTo(450,330); g.moveTo(190,250); g.lineTo(190,330); g.stroke();
+  g.fillStyle=W8; g.beginPath(); g.roundRect(110,320,420,330,40); g.fill();
+  g.globalCompositeOperation='destination-out'; g.beginPath(); g.arc(320,450,44,0,7); g.fill(); g.fillRect(300,460,40,110);
+  g.globalCompositeOperation='source-over';
+  g.strokeStyle=AC; g.lineWidth=16; g.lineCap='round'; g.lineJoin='round'; g.beginPath(); g.moveTo(470,90); g.lineTo(520,140); g.lineTo(610,30); g.stroke();
+  return sample(c, painted, isAccent);
+}
+function paintPulse(){
+  const [c,g] = mk(1000,420);
+  g.strokeStyle=W8; g.lineWidth=9; g.lineJoin='round'; g.lineCap='round'; g.beginPath();
+  const pts=[[990,230],[900,230],[880,200],[860,230],[845,230],[835,262],[820,60],[805,330],[795,230],[760,230],[735,180],[710,230],[640,230],[622,200],[604,230],[590,230],[580,262],[566,60],[552,330],[542,230],[505,230],[480,180],[455,230],[420,230]];
+  pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); g.stroke();
+  g.fillStyle=AC; g.font="700 230px 'JetBrains Mono'"; g.textAlign='center'; g.textBaseline='middle'; g.direction='ltr'; g.fillText('</>', 200, 232);
+  return sample(c, painted, isAccent);
+}
+
+function paintSteth(){
+  const [c,g] = mk(820,720);
+  g.strokeStyle=W8; g.lineCap='round'; g.lineJoin='round'; g.lineWidth=18;
+  g.beginPath(); g.moveTo(250,70); g.bezierCurveTo(215,250,320,320,390,350); g.stroke();
+  g.beginPath(); g.moveTo(530,70); g.bezierCurveTo(565,250,460,320,390,350); g.stroke();
+  g.lineWidth=12; g.beginPath(); g.moveTo(250,70); g.lineTo(285,40); g.moveTo(530,70); g.lineTo(495,40); g.stroke();
+  g.fillStyle=W8; [[289,36],[491,36]].forEach(([x,y])=>{g.beginPath(); g.arc(x,y,14,0,7); g.fill();});
+  g.lineWidth=18; g.beginPath(); g.moveTo(390,350); g.bezierCurveTo(395,520,180,470,190,600); g.stroke();
+  g.lineWidth=16; g.beginPath(); g.arc(215,640,52,0,7); g.stroke(); g.beginPath(); g.arc(215,640,22,0,7); g.fill();
+  g.setLineDash([3,22]); g.lineWidth=9; g.strokeStyle=AC; g.beginPath(); g.moveTo(285,630); g.bezierCurveTo(380,600,430,560,500,560); g.stroke(); g.setLineDash([]);
+  g.fillStyle=AC; g.font="700 150px 'JetBrains Mono'"; g.textAlign='center'; g.textBaseline='middle'; g.direction='ltr'; g.fillText('</>', 640, 560);
+  return sample(c, painted, isAccent);
+}
+/* tiles: static stipple of the example posters */
+function tileDots(canvas, im){
+  const r = canvas.getBoundingClientRect(), w = Math.max(200, r.width), h = Math.max(120, r.height);
+  canvas.width = w*DPR; canvas.height = h*DPR; const g = canvas.getContext('2d'); g.scale(DPR,DPR);
+  const G = 260, [c,gg] = mk(G, Math.round(G*h/w));
+  const s = Math.max(G/im.width, c.height/im.height); gg.drawImage(im, (G-im.width*s)/2, (c.height-im.height*s)/2, im.width*s, im.height*s);
+  const d = gg.getImageData(0,0,c.width,c.height).data, n = MOB?2600:3800, sx = w/G, sy = h/c.height;
+  for (let i=0;i<n*6 && n>0;i++){
+    const x = Math.random()*G, y = Math.random()*c.height, j = ((y|0)*G + (x|0))*4, L = lum(d[j],d[j+1],d[j+2]);
+    if (Math.random() < Math.pow(L,1.4)*1.15){ const warm = d[j] > d[j+2]+30 && L>.45; g.fillStyle = warm ? 'rgba(224,150,110,'+(.45+L*.55)+')' : 'rgba(239,230,214,'+(.3+L*.7)+')'; g.fillRect(x*sx, y*sy, 1.4, 1.4); }
+  }
+}
+
+/* stage tracking + render loop */
+const stages = [...document.querySelectorAll('.stage')];
+const navA = [...document.querySelectorAll('nav a')];
+let active = null, glow = 0;
+function pick(){
+  let best = null, bd = 1e9;
+  for (const s of stages){ const r = s.getBoundingClientRect(); if (r.bottom < 40 || r.top > H-40) continue; const d = Math.abs((r.top+r.bottom)/2 - H/2); if (d < bd){ bd = d; best = s; } }
+  return best;
+}
+function frame(t){
+  t /= 1000;
+  const st = pick();
+  if (st && st !== active && F[st.dataset.f]){ active = st; const id = st.closest('section,header,footer').id; navA.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+id)); for(let i=0;i<N;i++) k[i]=.03+Math.random()*.06; }
+  cx.clearRect(0,0,W,H);
+  if (!active){ requestAnimationFrame(frame); return; }
+  const f = F[active.dataset.f], r = active.getBoundingClientRect();
+  let fw = r.width, fh = fw*f.asp; if (fh > r.height){ fh = r.height; fw = fh/f.asp; }
+  const ox = r.left + (r.width-fw)/2, oy = r.top + (r.height-fh)/2;
+  const isPulse = active.dataset.f === 'pulse';
+  const gx = 1.15 - ((t*0.22) % 1.5);
+  const B = [new Path2D(),new Path2D(),new Path2D(),new Path2D(),new Path2D(),new Path2D()];
+  for (let i=0;i<N;i++){
+    const tx = ox + f.x[i]*fw + Math.sin(t*.7+ph[i])*1.3, ty = oy + f.y[i]*fh + Math.cos(t*.6+ph[i]*1.3)*1.3;
+    px[i] += (tx-px[i])*k[i]; py[i] += (ty-py[i])*k[i];
+    if (k[i] < .16) k[i] += .0009;
+    let lv = f.b[i] > .8 ? 2 : f.b[i] > .55 ? 1 : 0;
+    if (isPulse && Math.abs(f.x[i]-gx) < .05) lv = 2;
+    B[f.a[i]*3+lv].rect(px[i], py[i], sz[i], sz[i]);
+  }
+  const cols = ['rgba(239,230,214,.38)','rgba(239,230,214,.66)','rgba(246,239,226,.95)','rgba(208,131,92,.45)','rgba(214,150,105,.75)','rgba(232,176,130,1)'];
+  for (let b=0;b<6;b++){ cx.fillStyle = cols[b]; cx.fill(B[b]); }
+  requestAnimationFrame(frame);
+}
+
+(async function boot(){
+  await Promise.all(["400 40px Heebo","700 40px Heebo","500 30px Heebo","italic 400 60px Fraunces","italic 600 100px Fraunces","700 100px 'JetBrains Mono'"].map(s=>document.fonts.load(s,'אב 18</>')));
+  const [clay, glass, colon, onc] = await Promise.all(['glassblow.jpg','glassblow.jpg','colon_poster.jpg','onc_poster.jpg'].map(loadImg));
+  F.pulse = paintPulse();
+  requestAnimationFrame(frame);
+  await new Promise(r=>setTimeout(r,30));
+  F.glass = photo(glass, [0,0,1,0.95], 2.2, 300);
+  F.page = paintPage(); F.talk = paintTalk(); F.six = paintSix(); F.eighteen = paintEighteen();
+  F.colon = photo(colon, [0.04,0.1,0.58,0.97], 1.8, 320, .3);
+  F.lock = paintLock(); F.steth = paintSteth();
+  document.querySelectorAll('.tile canvas').forEach(c => tileDots(c, c.dataset.img==='colon_poster.jpg'?colon:onc));
+})();
 </script>
 </body>
 </html>
