@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רופא ליוצר</title>
+<meta name="description" content="סדנה במרכז הרפואי: המצגת, הפרומפטים, 18 טיפים ודוגמאות חיות.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&family=Heebo:wght@300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1d3d32;--green2:#2f5a49;--sage:#557a68;--camel:#c2a383;--camel2:#d9c3a5;--clay:#b5714f;--cream:#f4eee2;--paper:#fbf7ef;--ink:#1a1714;--dim:#6d655b;--line:rgba(26,23,20,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.hero{background:var(--green);color:var(--cream);padding:56px 22px 44px;position:relative;overflow:hidden}
+.hero .in{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.kick{font-weight:500;letter-spacing:.3em;font-size:12px;color:var(--camel);display:flex;align-items:center;gap:.8em}
+.kick:before{content:'';width:2.2em;height:1px;background:var(--camel)}
+h1{font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(54px,13vw,128px);line-height:.95;margin:.25em 0 .1em;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--camel2);font-weight:600}
+.lead{font-size:clamp(17px,2.4vw,22px);max-width:640px;color:#e9e1d1;margin:.6em 0 0}
+.pulse{display:block;width:100%;max-width:980px;margin:34px auto 0;height:auto}
+.pulse path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pulse .ecg{stroke:var(--cream);stroke-width:3;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s cubic-bezier(.5,0,.3,1) .3s forwards}
+.pulse .code{fill:var(--camel2);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:120px;opacity:0;animation:fade 1.2s 2.6s forwards}
+.pulse text.lab{font-family:'Heebo';font-size:15px;fill:var(--camel);font-weight:400;letter-spacing:.12em;opacity:0;animation:fade 1s 3.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+nav{position:sticky;top:0;z-index:5;background:rgba(251,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;color:var(--green)}
+nav a:hover{background:var(--cream)}
+main{max-width:980px;margin:0 auto;padding:0 20px 60px}
+section{padding:54px 0 10px;border-bottom:1px solid var(--line)}
+section:last-of-type{border:0}
+.num{font-family:'Fraunces';font-style:italic;color:var(--clay);font-size:18px}
+h2{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:.1em 0 .25em;color:var(--green)}
+h2 em{font-style:normal;color:var(--clay)}
+.intro{font-size:18px;color:var(--dim);max-width:680px;margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 18px 40px -30px rgba(29,61,50,.45)}
+.card h3{font-family:'Frank Ruhl Libre';font-weight:600;font-size:25px;margin:0 0 4px;color:var(--ink)}
+.card .meta{font-size:15px;color:var(--dim);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:.5em;border:0;border-radius:999px;padding:12px 22px;font:500 16px 'Heebo';cursor:pointer;text-decoration:none;background:var(--green);color:var(--cream);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:var(--green2)}
+.btn.camel{background:var(--camel);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn.done{background:var(--clay);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+pre.prompt{white-space:pre-wrap;font:400 15.5px/1.75 'Heebo';background:var(--cream);border-radius:14px;padding:18px 20px;margin:0;max-height:340px;overflow:auto;border:1px solid rgba(194,163,131,.35);position:relative}
+pre.prompt.open{max-height:none}
+pre .h{font-weight:700;color:var(--green);display:block;margin-top:.5em}
+pre .h:first-child{margin-top:0}
+pre .h i{font-style:normal;font-family:'JetBrains Mono';font-size:.85em;color:var(--clay);margin-left:.35em}
+.snips{display:grid;gap:12px}
+.snip{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.snip .t{flex:1}
+.snip .t b{display:block;font-weight:500;color:var(--green);font-size:14px;letter-spacing:.04em;margin-bottom:2px}
+.snip .t q{display:block;font-size:17px;line-height:1.55;quotes:none}
+.cp{flex:none;border:1px solid var(--camel);background:transparent;color:var(--ink);border-radius:999px;font:500 13px 'Heebo';padding:7px 13px;cursor:pointer}
+.cp.done{background:var(--clay);border-color:var(--clay);color:#fff}
+.steps6{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 18px}
+.steps6 div{background:var(--cream);border-radius:14px;padding:12px 14px}
+.steps6 div.c{background:#efe3d2}
+.steps6 span{font-family:'Fraunces';font-style:italic;color:var(--clay)}
+.steps6 b{display:block;font-family:'Frank Ruhl Libre';font-weight:600;font-size:19px}
+.steps6 small{font-size:13.5px;color:var(--dim);line-height:1.45;display:block}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ex a.tile{display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--green);color:var(--cream);border:1px solid var(--line)}
+.ex img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.ex .cap{padding:14px 18px 18px}
+.ex .cap b{display:block;font-family:'Frank Ruhl Libre';font-size:24px;font-weight:500}
+.ex .cap span{font-size:15px;color:#d9cfbd}
+.rule{border-right:3px solid var(--clay);padding:4px 16px 4px 0;margin:14px 0;font-size:17px}
+.rule b{color:var(--green);font-weight:600}
+footer{background:var(--green);color:var(--camel2);text-align:center;padding:34px 20px;font-size:15px}
+footer b{font-family:'Frank Ruhl Libre';font-weight:500;font-size:22px;color:var(--cream);display:block}
+.note{font-size:14px;color:var(--dim);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="kick">סדנה במרכז הרפואי</div>
+  <h1>רופא <em>ליוצר</em></h1>
+  <p class="lead">אתם פוגשים את הכאב כל יום, ויודעים מה המטופלים יצטרכו מחר. כאן יש כל מה שצריך כדי להתחיל לבנות את זה: המצגת, הפרומפטים, הטיפים והדוגמאות.</p>
+  <svg class="pulse" viewBox="0 0 980 190" aria-hidden="true">
+    <path class="ecg" d="M970 110 L880 110 Q868 92 856 110 L842 110 L836 124 L826 22 L814 150 L806 110 L770 110 Q748 80 726 110 L640 110 Q628 92 616 110 L602 110 L596 124 L586 22 L574 150 L566 110 L530 110 Q508 80 486 110 L410 110"/>
+    <text class="code" x="400" y="150" text-anchor="end" direction="ltr">&lt;/&gt;</text>
+    <text class="lab" x="840" y="182" text-anchor="middle">הדופק</text>
+    <text class="lab" x="300" y="182" text-anchor="middle">הקוד</text>
+  </svg>
+</div></header>
+<nav><div class="in">
+  <a href="#deck">המצגת</a><a href="#prompts">פרומפטים</a><a href="#talk">ממשיכים לדבר</a><a href="#structure">6 שלבים</a><a href="#tips">18 טיפים</a><a href="#examples">דוגמאות</a><a href="#rules">אחריות</a>
+</div></nav>
+<main>
+  <section id="deck">
+    <div class="num">01</div><h2>המצגת</h2>
+    <p class="intro">ממשתמשים ליוצרים: חמשת העקרונות, וייב קוד, וסדנה מעשית. כל שקף בנוי בקוד מנקודות.</p>
+    <div class="row"><a class="btn" href="deck.html">פתחו את המצגת ←</a></div>
+    <p class="note">הכי טוב במחשב, במסך מלא (מקש F). מעבר בין שקפים: רווח, חיצים או לחיצה.</p>
+  </section>
+
+  <section id="prompts">
+    <div class="num">02</div><h2>הפרומפטים <em>המוכנים</em></h2>
+    <p class="intro">פתחו Gemini (מודל Pro), ChatGPT (המודל המתקדם ביותר) או Claude (Opus 5.5), בחרו חשיבה גבוהה, העתיקו והדביקו. אפשר להחליף את הנושא לרשתית או לסרטן השד.</p>
+    <div class="card"><h3>לומדה: שיחה עם מטופל מהסס</h3><p class="meta">למתמחים באונקולוגיה: איך לנהל שיחה עם מטופלים שמהססים, דוחים או מסרבים לבדיקות.</p><pre class="prompt" id="p0"><span class="h"><i>##</i>משימה</span>
+בנה לומדה אינטראקטיבית למתמחים באונקולוגיה: איך לנהל שיחה עם מטופלים שמהססים, דוחים או מסרבים לבדיקות.
+
+<span class="h"><i>##</i>הבעיה</span>
+זה קורה כל הזמן. מטופל עם FIT חיובי לא מגיע לקולונוסקופיה. מטופל עם גוש חשוד מסרב לביופסיה. אישה עם היסטוריה משפחתית לא רוצה לשמוע על בדיקה גנטית.
+מתמחים בדרך כלל לא יודעים מה להגיד, ולכן הם מרצים או מוותרים.
+
+<span class="h"><i>##</i>מבנה</span>
+1. פתיחה: מה הבעיה ולמה היא חשובה, קלינית ואנושית.
+2. מודל לשיחה: מודל מבוסס ספרות, שלב אחר שלב. לכל שלב ניסוחים מומלצים, וניסוחים שכדאי להימנע מהם ולמה.
+3. מה עובר על המטופל (הליבה). לכל סוג של "לא":
+   - מה המטופל חושב
+   - מה הוא אומר בפועל
+   - מה עומד מאחורי הסירוב: פחד, אמונה, חוויה של אדם קרוב, או חסם מעשי כמו יום עבודה
+   - מה הרופא יכול להגיד
+4. תרגול מגוון:
+   - מקרי חקר
+   - שאלות פתוחות עם תשובות לדוגמה
+   - בחירה בין תגובות, עם משוב מוסבר לכל אפשרות
+   - סימולציות שיחה מסתעפות
+   לא רק שאלות אמריקאיות.
+
+<span class="h"><i>##</i>עיצוב</span>
+- קלאסי ומוקפד, לא תבנית. בסגנון Claude.
+- HTML אחד.
+- אנגלית כברירת מחדל, וכפתור מעבר לעברית עם RTL מלא.
+
+<span class="h"><i>##</i>עיקרון מנחה</span>
+אמפתי וחכם. המתמח מסיים עם תחושה שהוא מבין את המטופל, ולא רק יודע מה להגיד.</pre><div class="row"><button class="btn" data-copy="0">העתיקו את הפרומפט</button><button class="btn ghost" data-more="p0">הצג הכל</button></div></div>
+    <div class="card"><h3>הדמיה תלת־ממדית למטופלים: גידול וניתוח</h3><p class="meta">למטופל לפני ניתוח לסרטן המעי הגס: למה הניתוח חשוב, בקצב שלו, בשפה שלו.</p><pre class="prompt" id="p1"><span class="h"><i>##</i>משימה</span>
+בנה הדמיה תלת-ממדית אינטראקטיבית שמסבירה למטופל למה הניתוח שהוא עומד לעבור חשוב. המקרה: סרטן המעי הגס וכריתה חלקית של המעי (colectomy), המקרה הקלאסי והברור ביותר להמחשה.
+
+<span class="h"><i>##</i>חוויה</span>
+- המודל בנוי בקוד (Three.js), ללא סרטון. המטופל מסובב 360°, מתקרב ובוחר שכבות.
+- המטופל עובר בקצב שלו בין שלבים:
+  1. מעי בריא: איפה הוא בגוף ומה תפקידו.
+  2. מהפוליפ לגידול: איך גידול מתפתח בשכבות דופן המעי.
+  3. בלוטות לימפה: למה מסירים גם אותן.
+  4. הניתוח: איזה מקטע מוסר ואיך מחברים את הקצוות (אנסטומוזה).
+  5. אחרי הניתוח: המעי מתפקד, ההחלמה והמעקב.
+
+<span class="h"><i>##</i>ויזואליות</span>
+- רינדור איכותי: תאורה רכה, חומרים אורגניים, מראה אנטומי מדויק אבל לא מבהיל. בלי דם ובלי גרפיקה קשה.
+- הגידול מובחן בבירור אך בעדינות.
+- מעברים חלקים בין השלבים.
+
+<span class="h"><i>##</i>הסבר</span>
+- שפה פשוטה, ברמת קריאה של כיתה ח', בגוף שני וחמה.
+- לכל שלב 2 עד 3 משפטים ותווית שמופיעה בנקודה הרלוונטית במודל.
+- המסר המרכזי: ניתוח מוקדם מסיר את הגידול לפני שהוא מתפשט, ולכן הוא אחת הדרכים הטובות ביותר לריפוי.
+
+<span class="h"><i>##</i>תקווה, באחריות</span>
+- לתת תקווה מבוססת, בלי הבטחות.
+- לציין שכל מקרה שונה, ולהפנות לשאלות לצוות המטפל.
+- להוסיף שורה: "התוכן נבדק על ידי [שם רופא/ה]". חובה לפני שימוש עם מטופלים.
+
+<span class="h"><i>##</i>טכני</span>
+- קובץ אחד, עובד על טאבלט במרפאה ובטלפון.
+- כפתור מעבר [אנגלית/עברית] עם RTL.</pre><div class="row"><button class="btn" data-copy="1">העתיקו את הפרומפט</button><button class="btn ghost" data-more="p1">הצג הכל</button></div></div>
+    
+  </section>
+
+  <section id="talk">
+    <div class="num">03</div><h2>ואז ממשיכים <em>לדבר</em> איתו</h2>
+    <p class="intro">אל תצפו לתוצאה מושלמת בניסיון הראשון. קראו, תקנו, בקשו גרסה נוספת וחדדו, כמו עבודה עם עמית על טיוטה.</p>
+    <div class="snips">
+      <div class="snip"><div class="t"><b>לפני שהוא מתחיל</b><q>לפני שאתה מתחיל, שאל אותי עד חמש שאלות שיעזרו לך לדייק. חכה לתשובות שלי, ורק אחר כך כתוב.</q></div><button class="cp">העתקה</button></div>
+      <div class="snip"><div class="t"><b>קודם תוכנית</b><q>לפני כתיבת הקוד, תן לי תוכנית קצרה של המבנה.</q></div><button class="cp">העתקה</button></div>
+      <div class="snip"><div class="t"><b>אחרי הגרסה הראשונה</b><q>שמור על המבנה, קצר את הפסקה השנייה בחצי, והפוך את הטון לחם יותר.</q></div><button class="cp">העתקה</button></div>
+      <div class="snip"><div class="t"><b>לפני שמשתמשים</b><q>קרא את הדף הזה כאילו אתה מטופל שקורא אותו בפעם הראשונה. מה לא ברור? מה עלול להבהיל? הצע תיקונים.</q></div><button class="cp">העתקה</button></div>
+      <div class="snip"><div class="t"><b>עובדות</b><q>אל תמציא מחקרים, מספרים או הנחיות קליניות. אם חסר לך מידע, כתוב במפורש שחסר.</q></div><button class="cp">העתקה</button></div>
+    </div>
+  </section>
+
+  <section id="structure">
+    <div class="num">04</div><h2>מבנה הפרומפט: <em>6 שלבים</em></h2>
+    <p class="intro">במקום בקשה עמומה, בונים עולם. קודם חושבים עם האדריכל, אחר כך בונים עם הקבלן.</p>
+    <div class="steps6">
+      <div><span>01</span><b>הקשר</b><small>מי המשתמש, מה המצב שלו, ומה הכאב המרכזי.</small></div>
+      <div><span>02</span><b>מטרה מעמיקה</b><small>מה לאפשר, לא רק מה לעשות. לפתור את הבעיה משורשה.</small></div>
+      <div><span>03</span><b>חוויה</b><small>איזו הרגשה, זרימה ואווירה. המסע הרגשי.</small></div>
+      <div class="c"><span>04</span><b>מסכים</b><small>ממשק, פריסה, אלמנטים ויזואליים והיררכיית מידע.</small></div>
+      <div class="c"><span>05</span><b>כפתורים</b><small>אינטראקציות, פעולות, משוב וקריאה לפעולה.</small></div>
+      <div class="c"><span>06</span><b>הצעד הבא</b><small>"לפני כתיבת הקוד, תן לי תוכנית קצרה של המבנה."</small></div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="num">05</div><h2>18 טיפים לכתיבת <em>פרומפטים</em></h2>
+    <p class="intro">בוחרים את הכלי, כותבים את הפרומפט, עובדים בשיחה, תוצרים ויזואליים, ובודקים לפני שמשתמשים.</p>
+    <div class="row"><a class="btn camel" href="tips.html">פתחו את 18 הטיפים ←</a><a class="btn ghost" href="tips.html" download="טיפים לכתיבת פרומפטים - רופא ליוצר.html">הורידו את הקובץ</a></div>
+  </section>
+
+  <section id="examples">
+    <div class="num">06</div><h2>דוגמאות <em>חיות</em></h2>
+    <p class="intro">שתי דוגמאות שנבנו בדיוק כך: פרומפט, שיחה, בדיקה.</p>
+    <div class="ex">
+      <a class="tile" href="https://zozo111123.github.io/colon-journey/" target="_blank" rel="noopener"><img src="colon_poster.jpg" alt="מסע אל המעי הגס"><div class="cap"><b>מסע אל המעי הגס</b><span>הדמיה תלת־ממדית למטופלים לפני ניתוח. 8 תחנות, 360°, שפה של מטופלים.</span></div></a>
+      <a class="tile" href="https://zozo111123.github.io/oncology-talk/" target="_blank" rel="noopener"><img src="onc_poster.jpg" alt="השיחה שנשארת"><div class="cap"><b>השיחה שנשארת</b><span>לומדה לשיח באונקולוגיה: SPIKES, סימולציה עם יעל, ותגובות NURSE לרגש.</span></div></a>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="num">07</div><h2>האחריות הקלינית <em>נשארת אצלכם</em></h2>
+    <div class="rule"><b>בדקו עובדות ומקורות.</b> הבינה ממציאה לפעמים מחקרים, מספרים, ציטוטים ואפילו הנחיות קליניות, והם נשמעים אמינים לגמרי. כל תוכן שמגיע למטופלים עובר קודם בדיקה של רופא/ה.</div>
+    <div class="rule"><b>שמרו על פרטיות המטופלים.</b> אסור להזין לבינה נתונים מזהים: שם, תעודת זהות, תאריכים מזהים או פרטי תיק. במקום זה: "מטופל בשנות השישים לחייו, אחרי ניתוח, מתלבט לגבי טיפול משלים."</div>
+  </section>
+</main>
+<footer><b>רופא ליוצר</b>פרופ׳ זוהר אליוסף · סדנאות מרופא ליוצר</footer>
+<script>
+const PROMPTS = ["## משימה\nבנה לומדה אינטראקטיבית למתמחים באונקולוגיה: איך לנהל שיחה עם מטופלים שמהססים, דוחים או מסרבים לבדיקות.\n\n## הבעיה\nזה קורה כל הזמן. מטופל עם FIT חיובי לא מגיע לקולונוסקופיה. מטופל עם גוש חשוד מסרב לביופסיה. אישה עם היסטוריה משפחתית לא רוצה לשמוע על בדיקה גנטית.\nמתמחים בדרך כלל לא יודעים מה להגיד, ולכן הם מרצים או מוותרים.\n\n## מבנה\n1. פתיחה: מה הבעיה ולמה היא חשובה, קלינית ואנושית.\n2. מודל לשיחה: מודל מבוסס ספרות, שלב אחר שלב. לכל שלב ניסוחים מומלצים, וניסוחים שכדאי להימנע מהם ולמה.\n3. מה עובר על המטופל (הליבה). לכל סוג של \"לא\":\n   - מה המטופל חושב\n   - מה הוא אומר בפועל\n   - מה עומד מאחורי הסירוב: פחד, אמונה, חוויה של אדם קרוב, או חסם מעשי כמו יום עבודה\n   - מה הרופא יכול להגיד\n4. תרגול מגוון:\n   - מקרי חקר\n   - שאלות פתוחות עם תשובות לדוגמה\n   - בחירה בין תגובות, עם משוב מוסבר לכל אפשרות\n   - סימולציות שיחה מסתעפות\n   לא רק שאלות אמריקאיות.\n\n## עיצוב\n- קלאסי ומוקפד, לא תבנית. בסגנון Claude.\n- HTML אחד.\n- אנגלית כברירת מחדל, וכפתור מעבר לעברית עם RTL מלא.\n\n## עיקרון מנחה\nאמפתי וחכם. המתמח מסיים עם תחושה שהוא מבין את המטופל, ולא רק יודע מה להגיד.", "## משימה\nבנה הדמיה תלת-ממדית אינטראקטיבית שמסבירה למטופל למה הניתוח שהוא עומד לעבור חשוב. המקרה: סרטן המעי הגס וכריתה חלקית של המעי (colectomy), המקרה הקלאסי והברור ביותר להמחשה.\n\n## חוויה\n- המודל בנוי בקוד (Three.js), ללא סרטון. המטופל מסובב 360°, מתקרב ובוחר שכבות.\n- המטופל עובר בקצב שלו בין שלבים:\n  1. מעי בריא: איפה הוא בגוף ומה תפקידו.\n  2. מהפוליפ לגידול: איך גידול מתפתח בשכבות דופן המעי.\n  3. בלוטות לימפה: למה מסירים גם אותן.\n  4. הניתוח: איזה מקטע מוסר ואיך מחברים את הקצוות (אנסטומוזה).\n  5. אחרי הניתוח: המעי מתפקד, ההחלמה והמעקב.\n\n## ויזואליות\n- רינדור איכותי: תאורה רכה, חומרים אורגניים, מראה אנטומי מדויק אבל לא מבהיל. בלי דם ובלי גרפיקה קשה.\n- הגידול מובחן בבירור אך בעדינות.\n- מעברים חלקים בין השלבים.\n\n## הסבר\n- שפה פשוטה, ברמת קריאה של כיתה ח', בגוף שני וחמה.\n- לכל שלב 2 עד 3 משפטים ותווית שמופיעה בנקודה הרלוונטית במודל.\n- המסר המרכזי: ניתוח מוקדם מסיר את הגידול לפני שהוא מתפשט, ולכן הוא אחת הדרכים הטובות ביותר לריפוי.\n\n## תקווה, באחריות\n- לתת תקווה מבוססת, בלי הבטחות.\n- לציין שכל מקרה שונה, ולהפנות לשאלות לצוות המטפל.\n- להוסיף שורה: \"התוכן נבדק על ידי [שם רופא/ה]\". חובה לפני שימוש עם מטופלים.\n\n## טכני\n- קובץ אחד, עובד על טאבלט במרפאה ובטלפון.\n- כפתור מעבר [אנגלית/עברית] עם RTL."];
+function flash(b, txt) { const o = b.textContent; b.textContent = txt; b.classList.add('done'); setTimeout(() => { b.textContent = o; b.classList.remove('done'); }, 1800); }
+async function copy(text, b) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  flash(b, 'הועתק ✓');
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(PROMPTS[b.dataset.copy], b));
+document.querySelectorAll('.snip .cp').forEach(b => b.onclick = () => copy(b.parentNode.querySelector('q').textContent, b));
+document.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const p = document.getElementById(b.dataset.more); p.classList.toggle('open'); b.textContent = p.classList.contains('open') ? 'קצר' : 'הצג הכל'; });
+</script>
+</body>
+</html>
