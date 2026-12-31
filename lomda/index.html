@@ -1,0 +1,187 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>כשהבלם משתחרר · לומדה</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100D0B;--fg:#ECE9E2;--ac:#D9B98C;--hot:#E08A5B;--mut:#a89f91}
+*{box-sizing:border-box}html{font-size:clamp(10.5px,min(1.22vw,2.15vh),21px)}
+body{margin:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 30% 50%,#1d1713,var(--bg) 65%);color:var(--fg);font-family:Heebo,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#ui{position:fixed;top:0;right:0;width:44%;height:calc(100dvh - 4.6rem);padding:2.4rem 3rem 1rem 1rem;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;scrollbar-color:#4a3f33 transparent}
+#ui>div{margin:auto 0}
+.k{color:var(--ac);font-size:1rem;font-weight:500;letter-spacing:.04em}
+h1{font:400 3.7rem/1.04 'Frank Ruhl Libre',serif;margin:.5rem 0 .9rem}h1 b{color:var(--ac);font-weight:500}
+p{font-size:1.32rem;line-height:1.55;font-weight:300;margin:0 0 1rem;max-width:32em}
+small,.src{font-size:1rem;color:var(--mut);line-height:1.5}
+a{color:var(--ac)}
+button{font:inherit;color:inherit;background:none;border:1px solid rgba(236,233,226,.24);border-radius:12px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.go{background:var(--ac);color:#17110c;border:0;font-size:1.25rem;font-weight:600;padding:.7rem 1.6rem;margin-top:.5rem}
+input[type=range]{width:100%;height:2.6rem;margin:.2rem 0;accent-color:var(--ac);direction:rtl;cursor:pointer}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:1.05rem;margin-bottom:1rem}
+.live{min-height:6.4rem;border-right:2px solid var(--ac);padding-right:1rem;font-size:1.4rem;line-height:1.5}
+.q{font:400 1.95rem/1.3 'Frank Ruhl Libre',serif;margin:0 0 1rem}
+dl{margin:0 0 .8rem}dt{color:var(--ac);font-size:1.05rem;font-weight:500}dd{margin:.1rem 0 .8rem;font-size:1.28rem;line-height:1.5;font-weight:300}dt.h{color:var(--hot)}
+.opt{display:block;width:100%;text-align:right;padding:.8rem 1.1rem;margin:.55rem 0;font-size:1.24rem;line-height:1.4;transition:.25s}
+.opt:hover:not(:disabled){border-color:var(--ac)}.opt.y{border-color:var(--ac);background:rgba(217,185,140,.14)}.opt.n{border-color:var(--hot);background:rgba(224,138,91,.1)}.opt:disabled{cursor:default}.opt:disabled:not(.y):not(.n){opacity:.45}
+.fb{font-size:1.24rem;line-height:1.5;border-right:2px solid var(--ac);padding:.1rem 1rem .1rem 0;margin:1rem 0}
+#nav{position:fixed;bottom:0;right:0;left:0;height:4.6rem;display:flex;justify-content:center;align-items:center;gap:.5rem;border-top:1px solid rgba(236,233,226,.1);background:rgba(16,13,11,.75)}
+#nav button{border:0;border-radius:30px;padding:.65rem 1.3rem;font-size:1.15rem;color:var(--mut)}#nav button[aria-current=step]{color:#17110c;background:var(--ac);font-weight:600}
+.chip{position:fixed;transform:translate(-50%,-50%);padding:.45rem 1rem;font-size:1.12rem;background:rgba(20,16,13,.86);white-space:nowrap;border-radius:30px;transition:opacity .5s,border-color .3s,background .3s}
+.chip.on{background:var(--ac);color:#17110c;border-color:var(--ac);font-weight:600}.chip small{color:inherit;opacity:.8;font-size:.92em}.chip.off{opacity:0;pointer-events:none}.chip.plain{pointer-events:none;border-color:transparent;background:none;color:var(--mut)}
+pre{white-space:pre-wrap;font:300 1.1rem/1.6 Heebo,sans-serif;background:#1a1511;border:1px solid rgba(236,233,226,.14);border-radius:14px;padding:1.1rem 1.3rem;margin:0 0 .8rem;max-height:34vh;overflow:auto;scrollbar-width:thin}
+#wk{font:400 3.4rem/1 'Frank Ruhl Libre',serif;color:var(--ac)}
+@media (max-aspect-ratio:1/1){html{font-size:clamp(12px,3.35vw,19px)}#ui{top:41dvh;width:100%;height:calc(59dvh - 4.6rem);padding:.6rem 1.5rem 1rem}#ui>div{margin:0}h1{font-size:2.6rem}#nav{gap:0}#nav button{padding:.6rem .8rem}.live{min-height:5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas><main id="ui" aria-live="polite"></main><div id="chips"></div><nav id="nav" aria-label="מסכי הלומדה"></nav>
+<script type="text/plain" id="prompt">## משימה
+בנה לומדה אינטראקטיבית לרופאים: איך מזהים בזמן תופעות לוואי של אימונותרפיה (מעכבי נקודות בקרה).
+
+## הבעיה
+המטופלת אומרת "קצת שלשול" או "אני עייפה, זה בטח מהסרטן". לפעמים זו תופעת לוואי חיסונית שמחמירה מהר. מי שלא שואל, מפספס.
+
+## מהלך: חמישה מסכים קצרים
+1. הבלם: הלומד מזיז מחוון ומשחרר את הבלם של תאי T. הוא רואה אותם תוקפים את הגידול, ואז גם רקמה בריאה.
+2. הגוף: גוף תלת-ממדי שאפשר לסובב. לוחצים על איבר ורואים: מה המטופל אומר, מה לבדוק, ומתי זה דחוף.
+3. הזמן: מחוון שבועות. כל איבר נדלק בשבוע החציוני שבו מופיעה התופעה.
+4. המקרה: מטופלת אחת, ארבע החלטות. משוב מוסבר לכל תשובה, גם לנכונה.
+5. הפרומפט והמקורות, גלויים.
+
+## עיצוב
+- הכול מצויר בנקודות, בקוד, בלי תמונות. אותן נקודות הופכות מתאים לגוף.
+- רקע כהה, צבע חול. רגוע ומדויק. בלי דם ובלי דרמה.
+- מעט טקסט בכל מסך.
+
+## דיוק
+- כל מספר ממאמר או מהנחיות, עם קישור. אין מקור? לא כותבים מספר.
+- לכתוב בגלוי: דוגמה ללימוד, לא הנחיה קלינית. נדרשת בדיקה של רופא/ה לפני שימוש.
+
+## טכני
+קובץ HTML אחד, בעברית מימין לשמאל, עובד במחשב ובטלפון.
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),ui=$('#ui'),TAU=Math.PI*2,GA=2.39996323;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),sm=x=>{x=cl(x,0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- organs: every number has a source. weeks = pooled median onset, nivolumab 1 + ipilimumab 3 (Tang 2021, table 2); heart = 34 days (Mahmood 2018) ---- */
+const O=[
+ {id:'skin',n:'עור',w:2.1,s:-1,say:'"מגרד לי כבר שבוע. בטח הסבון."',chk:'כמה משטח הגוף מעורב? יש שלפוחיות, פצעים בפה או חום?',red:'שלפוחיות, קילוף או פגיעה בריריות.'},
+ {id:'thy',n:'הורמונים',w:8,s:-1,say:'"אני עייפה כל הזמן. זה מהסרטן, לא?"',chk:'TSH ו-T4 חופשי. אם יש כאב ראש, חולשה או לחץ דם נמוך, גם קורטיזול.',red:'חולשה קשה עם לחץ דם נמוך: לחשוב על משבר אדרנלי.'},
+ {id:'lung',n:'ריאות',w:10.1,s:1,say:'"אני מתנשף במדרגות. כנראה יצאתי מכושר."',chk:'סטורציה במנוחה ובמאמץ, והדמיית חזה.',red:'קוצר נשימה חדש או ירידה בסטורציה.'},
+ {id:'heart',n:'לב',w:34/7,s:-1,say:'"היה לי לחץ קל בחזה, אבל זה עבר."',chk:'אק"ג וטרופונין, באותו יום. נדיר (כ-1% במחקר אחד), אבל מסוכן.',red:'כל חשד למיוקרדיטיס הוא דחוף.'},
+ {id:'liver',n:'כבד',w:6,s:1,say:'"אני מרגיש מצוין."',chk:'תפקודי כבד לפני כל מחזור. לעיתים קרובות אין שום תסמין.',red:'צהבת, שתן כהה או בלבול.'},
+ {id:'gut',n:'מעי',w:4.9,s:1,say:'"קצת שלשול. משהו שאכלתי."',chk:'כמה יציאות ביום מעבר לרגיל? יש דם, כאב בטן או חום?',red:'7 יציאות ומעלה מעבר לרגיל, דם או כאב בטן חזק.'},
+ {id:'kid',n:'כליות',w:13.9,s:-1,say:'"לא הרגשתי כלום."',chk:'קריאטינין ובדיקת שתן. לשאול על תרופות נוספות, למשל נוגדי דלקת.',red:'עלייה מהירה בקריאטינין או ירידה בכמות השתן.'}];
+/* ---- points ---- */
+const NB=4300,cnt={lung:760,heart:340,liver:620,gut:900,thy:170,kid:360};let N=NB;const rng={};for(const k in cnt){rng[k]=[N,N+cnt[k]];N+=cnt[k]}
+const B=new Float32Array(N*3),NZ=new Float32Array(N*3),R=new Float32Array(N),X=new Float32Array(N*3),OG=new Int8Array(N).fill(-1);
+for(let i=0;i<N;i++)R[i]=rnd();
+const put=(i,x,y,z,a,b,c)=>{B[i*3]=x;B[i*3+1]=y;B[i*3+2]=z;NZ[i*3]=a||0;NZ[i*3+1]=b||0;NZ[i*3+2]=c||0};
+/* body: lofted torso + tapered limbs, y from -1 (feet) to 1 (crown) */
+const prof=[[.66,.075,.075],[.62,.13,.085],[.585,.215,.1],[.54,.245,.115],[.45,.225,.128],[.33,.196,.122],[.2,.17,.108],[.1,.178,.112],[0,.2,.122],[-.07,.19,.118],[-.12,.15,.1]];
+const lerpP=y=>{for(let j=1;j<prof.length;j++)if(y>=prof[j][0]){const a=prof[j-1],b=prof[j],t=(y-b[0])/(a[0]-b[0]);return[mix(b[1],a[1],t),mix(b[2],a[2],t)]}return[.15,.1]};
+const limb=(i,pts,u)=>{const n=pts.length-1,f=Math.min(n-1e-4,u*n),j=f|0,t=f-j,p=pts[j],q=pts[j+1],a=rnd()*TAU,r=mix(p[3],q[3],sm(t));put(i,mix(p[0],q[0],t)+Math.cos(a)*r,mix(p[1],q[1],t),mix(p[2],q[2],t)+Math.sin(a)*r,Math.cos(a),0,Math.sin(a))};
+for(let i=0;i<NB;i++){const u=i/NB,s=rnd()<.5?-1:1;
+ if(u<.13){const v=2*rnd()-1,a=rnd()*TAU,q=Math.sqrt(1-v*v),jaw=v<0?1+v*.28:1;put(i,Math.cos(a)*q*.092*jaw,.855+v*.13,Math.sin(a)*q*.108*jaw,Math.cos(a)*q,v,Math.sin(a)*q)}
+ else if(u<.155){const a=rnd()*TAU;put(i,Math.cos(a)*.052,.655+rnd()*.09,Math.sin(a)*.055,Math.cos(a),0,Math.sin(a))}
+ else if(u<.52){const y=-.12+Math.pow(rnd(),.92)*.78,[a,b]=lerpP(y),t=rnd()*TAU;put(i,Math.cos(t)*a,y,Math.sin(t)*b,Math.cos(t),0,Math.sin(t))}
+ else if(u<.7)limb(i,[[s*.235,.565,0,.056],[s*.285,.4,0,.05],[s*.315,.2,.0,.043],[s*.345,.02,.03,.034],[s*.365,-.1,.05,.026],[s*.372,-.17,.06,.03],[s*.375,-.23,.065,.012]],rnd());
+ else limb(i,[[s*.1,-.06,0,.1],[s*.112,-.25,0,.086],[s*.115,-.5,.005,.058],[s*.12,-.64,-.01,.06],[s*.122,-.82,-.005,.036],[s*.122,-.94,0,.034],[s*.128,-.985,.05,.036]],rnd())}
+const ell=(i,cx,cy,cz,rx,ry,rz)=>{const v=2*rnd()-1,a=rnd()*TAU,q=Math.sqrt(1-v*v),k=Math.pow(rnd(),.16);put(i,cx+Math.cos(a)*q*rx*k,cy+v*ry*k,cz+Math.sin(a)*q*rz*k,Math.cos(a)*q,v,Math.sin(a)*q)};
+const fill=(id,f)=>{const o=O.findIndex(x=>x.id===id);for(let i=rng[id][0];i<rng[id][1];i++){OG[i]=o;f(i,(i-rng[id][0])/(rng[id][1]-rng[id][0]))}};
+/* viewer's right = patient's left: x>0 is the patient's left */
+fill('lung',(i,u)=>{const s=u<.53?-1:1;ell(i,s*.105,.43,-.01,s<0?.072:.062,.13,.075);if(B[i*3+1]<.36)B[i*3+1]=.36-(.36-B[i*3+1])*.35});
+fill('heart',i=>{ell(i,.028,.4,.055,.055,.062,.045);B[i*3]+=(.4-B[i*3+1])*.35});
+fill('liver',i=>{ell(i,-.05,.255,.02,.12,.052,.075);const x=B[i*3];if(x>-.02)B[i*3+1]=.27+(B[i*3+1]-.27)*(1-(x+.02)*6)});
+const colon=[[-.095,.0],[-.115,.06],[-.115,.15],[-.05,.165],[.05,.15],[.115,.175],[.118,.07],[.1,0],[.05,-.035],[.02,-.06],[0,-.09]];
+fill('gut',(i,u)=>{const a=rnd()*TAU;if(u<.56){const f=u/.56*(colon.length-1.001),j=f|0,t=f-j,p=colon[j],q=colon[j+1],r=.02+.004*Math.sin(f*16);put(i,mix(p[0],q[0],t)+Math.cos(a)*r,mix(p[1],q[1],t)+Math.sin(a)*r,.05+Math.cos(a*2)*r,Math.cos(a),0,Math.sin(a))}
+ else{const t=(u-.56)/.44,y=.125-t*.14,x=Math.sin(t*TAU*4)*.075;put(i,x+Math.cos(a)*.013,y+Math.sin(a)*.013,.045+Math.cos(t*TAU*4)*.02,Math.cos(a),0,Math.sin(a))}});
+fill('thy',(i,u)=>{const s=u<.5?-1:1;ell(i,s*.02,.68,.05,.014,.027,.012)});
+fill('kid',(i,u)=>{const s=u<.5?-1:1;ell(i,s*.082,.175,-.06,.026,.05,.022);const d=(B[i*3+1]-.175)/.05;B[i*3]+=s*.014*(1-d*d)});
+const C={skin:[-.24,.5,.05],thy:[0,.68,.05],lung:[.12,.46,0],heart:[.035,.4,.06],liver:[-.07,.25,.03],gut:[.06,.06,.06],kid:[-.085,.175,-.06]};
+/* cells scene */
+const TY=-.14,NT=1500,NH=1980,HC=11,TC=15,TP=130,T0=NT+NH;const hc=[],bump=[];
+for(let k=0;k<HC;k++){const row=k<4?0:k<8?1:2,c=row<2?k%4:k-8;hc.push([.27+(c+(row%2)*.5-(row===2?-.5:0))*.21,-.32-row*.185])}
+for(let k=0;k<14;k++)bump.push([rnd()*TAU,2*rnd()-1]);
+const CS=new Float32Array(N*3);for(let i=0;i<N;i++){const v=2*rnd()-1,a=rnd()*TAU,q=Math.sqrt(1-v*v);CS[i*3]=Math.cos(a)*q;CS[i*3+1]=v;CS[i*3+2]=Math.sin(a)*q}
+/* ---- state ---- */
+let W,H,D,S,sc=0,brake=0,bS=0,sel=null,week=0,wS=0,grade=0,gS=0,rotY=.35,rotT=.35,drag=null,morph=0,t0=performance.now(),heat=O.map(()=>0),tNow=0;
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const r=parseFloat(getComputedStyle(document.documentElement).fontSize),pt=W<=H;S=pt?{x:W/2,y:H*.215,w:W,h:H*.41}:{x:W*.28,y:(H-4.6*r)/2,w:W*.54,h:H-4.6*r};S.k=Math.min(S.h*.455,S.w*.6);place()}
+const pr=(x,y,z)=>{const p=3.4/(3.4-z);return[S.x+x*S.k*p,S.y-y*S.k*p,p]};
+const CT=Array.from({length:TC},(_,k)=>({a:k*GA,c:[0,0]}));
+function cells(t){const kick=sm((bS-.08)/.5),spill=sm((bS-.6)/.4);
+ for(let k=0;k<TC;k++){const o=CT[k],bad=k>=10,hx=[-.98+((k%5)*.2)+(k>9?.1:k>4?.05:0),.84-((k/5)|0)*.19];
+  const a=k*TAU/10+t*.12,r=.42-.16*kick,tx=-.36+Math.cos(a)*r,ty=TY+Math.sin(a)*r,h=hc[[0,2,5,7,9][k-10]||0];
+  const p=bad?spill:sm((bS-.08-(k%5)*.05)/.42),ex=bad?h[0]-.085:tx,ey=bad?h[1]+.1:ty;
+  o.c=[mix(hx[0],ex,p)+Math.sin(t*.8+k)*.012,mix(hx[1],ey,p)+Math.cos(t*.7+k*2)*.012]}
+ return[kick,spill]}
+let KS=[0,0];
+function cellPt(i,t,o){const x=CS[i*3],y=CS[i*3+1],z=CS[i*3+2],kick=KS[0],spill=KS[1];
+ if(i<NT){let d=1;for(let k=0;k<14;k++){const a=bump[k][0],v=bump[k][1],q=Math.sqrt(1-v*v),c=x*Math.cos(a)*q+y*v+z*Math.sin(a)*q;if(c>.72)d+=(c-.72)*.75}
+  const r=.29*d*(1-.42*kick),a=t*.1,cx=x*Math.cos(a)+z*Math.sin(a),cz=z*Math.cos(a)-x*Math.sin(a),loose=R[i]<kick*.35?1+.9*((t*.12+R[i]*9)%1):1;
+  o[0]=-.36+cx*r*loose;o[1]=TY+y*r*loose;o[2]=cz*r;o[3]=(.25+.6*(1-Math.abs(cz)))*(loose>1?1.6-loose*.75:1);o[4]=0;return}
+ if(i<T0){const k=((i-NT)/180)|0,h=hc[k],hit=[0,2,5,7,9].includes(k)?spill:0,r=(i%180)<30?.022:.082*(1+Math.sin(t*3+R[i]*30)*.05*hit);
+  o[0]=h[0]+x*r;o[1]=h[1]+y*r;o[2]=z*r;o[3]=.18+.5*(1-Math.abs(z))+hit*.25;o[4]=hit*.95;return}
+ const j=i-T0,k=(j/TP)|0;if(k<TC){const c=CT[k].c,sp=1+(j%9===0?.42:0);o[0]=c[0]+x*.05*sp;o[1]=c[1]+y*.05*sp;o[2]=z*.05;o[3]=.35+.6*(1-Math.abs(z));o[4]=-1;return}
+ o[0]=x*1.25*(.3+R[i]);o[1]=y*(.3+R[i]);o[2]=-.3;o[3]=.09;o[4]=0}
+const buckets=Array.from({length:18},()=>[]),col=['236,233,226','217,185,140','224,138,91'];
+function frame(now){const t=(now-t0)/1000,dt=Math.min(.2,t-tNow);tNow=t;const e=1-Math.exp(-dt*5);
+ bS+=(brake-bS)*e;wS+=(week-wS)*e*1.6;gS+=(grade-gS)*e*.7;const goal=sc===0?0:1;morph=calm?goal:cl(morph+Math.sign(goal-morph)*dt*.62,0,1);
+ if(sc>0&&!drag&&!calm)rotT+=Math.cos(t*.25)*dt*.05;rotY+=(rotT-rotY)*e;KS=cells(t);
+ O.forEach((o,j)=>{const on=sc===1?(sel===j?1:0):sc===2?cl((wS-o.w)*1.4+.5,0,1):sc===3?(o.id==='gut'?.35+gS*.22:0):sc===4?.35:0;heat[j]+=(on-heat[j])*e});
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);buckets.forEach(b=>b.length=0);
+ const cy=Math.cos(rotY),sy=Math.sin(rotY),o=[0,0,0,0,0],br=calm?0:Math.sin(t*1.1)*.004;
+ for(let i=0;i<N;i++){const m=sm(cl(morph*1.7-R[i]*.7,0,1));let x=0,y=0,z=0,a=0,c=0;
+  if(m<1){cellPt(i,t,o);x=o[0];y=o[1];z=o[2];a=o[3];c=o[4]===-1?1:o[4]>R[i]?2:0}
+  if(m>0){const q=i*3,bx=B[q]*(1+(B[q+1]>.2?br*2:0)),bz=B[q+2],X=bx*cy+bz*sy,Z=bz*cy-bx*sy,nz=NZ[q+2]*cy-NZ[q]*sy,k=OG[i];let ba,bc=0;
+   if(k<0){const rim=1-Math.abs(nz);ba=.1+.55*rim*rim+(nz>0?.05:0);const h=heat[0];if(h>.02&&R[i]<h*.75){bc=2;ba+=.3*h}}
+   else{const h=heat[k];ba=.2+.18*(1-Math.abs(nz))+h*.6;bc=h>.12+R[i]*.5?2:1;if(sc===1&&sel!==null&&k!==sel)ba*=.55}
+   if(m<1){const sw=Math.sin(m*Math.PI)*.16;x=mix(x,X,m)+Math.sin(R[i]*40)*sw;y=mix(y,B[q+1],m)+Math.cos(R[i]*50)*sw;z=mix(z,Z,m);a=mix(a,ba,m);if(m>.5)c=bc}else{x=X;y=B[q+1];z=Z;a=ba;c=bc}}
+  const p=3.4/(3.4-z);buckets[c*6+Math.min(5,(cl(a,0,.999)*6)|0)].push(S.x+x*S.k*p,S.y-y*S.k*p)}
+ const s=cl(S.k/300,.75,1.7)*1.25;
+ for(let b=0;b<18;b++){const L=buckets[b];if(!L.length)continue;g.fillStyle=`rgba(${col[(b/6)|0]},${((b%6)+.75)/6.2})`;const w=s*(b>=12?1.2:1);for(let j=0;j<L.length;j+=2)g.fillRect(L[j]-w/2,L[j+1]-w/2,w,w)}
+ lines();requestAnimationFrame(frame)}
+/* chips: buttons beside the body, tied to the organ by a thin line */
+const chips=O.map((o,j)=>{const b=document.createElement('button');b.className='chip off';b.onclick=()=>{if(sc===1){sel=j;draw()}};$('#chips').append(b);return b});
+const tags=['תאי T','גידול','רקמה בריאה'].map(x=>{const b=document.createElement('div');b.className='chip plain off';b.textContent=x;$('#chips').append(b);return b});
+let pos=[];
+function place(){if(!S)return;const dx=Math.min(S.w*.36,S.k*.92);const L=O.map((o,j)=>j).filter(j=>O[j].s<0).sort((a,b)=>C[O[b].id][1]-C[O[a].id][1]),Rr=O.map((o,j)=>j).filter(j=>O[j].s>0).sort((a,b)=>C[O[b].id][1]-C[O[a].id][1]);
+ pos=[];[[L,-1],[Rr,1]].forEach(([A,s])=>A.forEach((j,k)=>{pos[j]=[S.x+s*dx,S.y-S.k*(.78-k*.36)]}));
+ chips.forEach((b,j)=>{b.style.left=pos[j][0]+'px';b.style.top=pos[j][1]+'px'});
+ [[-.55,1],[-.36,-.66],[.62,-.95]].forEach((p,k)=>{const q=pr(p[0],p[1],0);tags[k].style.left=q[0]+'px';tags[k].style.top=q[1]+'px'})}
+function lines(){if(morph<.97)return;const c=Math.cos(rotY),s=Math.sin(rotY);O.forEach((o,j)=>{const a=sc===1?(sel===j?.8:.2):sc===2?heat[j]*.6:0;if(a<.03)return;const p=C[o.id],q=pr(p[0]*c+p[2]*s,p[1],p[2]*c-p[0]*s),b=chips[j].offsetWidth/2,x=pos[j][0]-o.s*b;g.strokeStyle=`rgba(217,185,140,${a})`;g.lineWidth=1;g.beginPath();g.moveTo(x,pos[j][1]);g.lineTo(x-o.s*10,pos[j][1]);g.lineTo(q[0],q[1]);g.stroke()})}
+function chipState(){chips.forEach((b,j)=>{const o=O[j],vis=sc===1||(sc===2&&week>=o.w);b.classList.toggle('off',!vis);b.tabIndex=sc===1?0:-1;b.classList.toggle('on',sc===1&&sel===j);b.innerHTML=o.n+(sc===2?` <small>· ${o.w.toFixed(1)}</small>`:'')});tags.forEach(b=>b.classList.toggle('off',sc!==0))}
+/* ---- the case ---- */
+const Q=[
+ {g:0,q:'"יש לי קצת שלשול מאתמול. לא רציתי להטריד."',s:'דנה, 58, מלנומה. חמישה שבועות אחרי תחילת ניבולומאב ואיפילימומאב. מה שואלים קודם?',a:[['"כמה יציאות ביום, מעבר למה שרגיל אצלך?"',1,'נכון. המספר מעבר לרגיל קובע את הדרגה, והדרגה קובעת את הטיפול. שואלים גם על דם, כאב וחום.'],['"אכלת משהו מקולקל?"',0,'אפשר לשאול, אבל זה מכוון אותה להסבר שגוי. קודם מבררים כמה יציאות, מעבר לרגיל.'],['"קחי לופרמיד ונדבר בשבוע הבא."',0,'טיפול בתסמין בלי לדעת את הדרגה עלול להסתיר קוליטיס שמחמירה.']]},
+ {g:1.6,q:'"חמש יותר מהרגיל. בלי דם ובלי חום."',s:'מה הדרגה?',a:[['דרגה 1',0,'דרגה 1 היא פחות מ-4 יציאות ביום מעבר לרגיל. אצל דנה יש 5.'],['דרגה 2',1,'נכון. 4 עד 6 יציאות ביום מעבר לרגיל הן דרגה 2.'],['דרגה 3',0,'דרגה 3 מתחילה מ-7 יציאות ביום מעבר לרגיל, או כשנדרש אשפוז.']]},
+ {g:1.6,q:'דרגה 2. מחר היא אמורה לקבל את המנה הבאה.',s:'מה עושים?',a:[['נותנים את המנה ועוקבים.',0,'זה מתאים בדרך כלל לדרגה 1. בדרגה 2 עוצרים ברוב המקרים.'],['עוצרים זמנית, שוללים זיהום ושוקלים סטרואידים.',1,'נכון. חוזרים לשקול את הטיפול כשהתסמינים יורדים לדרגה 1 או פחות.'],['מפסיקים אימונותרפיה לתמיד.',0,'הפסקה קבועה מומלצת בדרך כלל בדרגה 4. כאן זה מוקדם מדי.']]},
+ {g:3,q:'"זה כבר שמונה פעמים, והבטן כואבת."',s:'יומיים אחר כך. עכשיו זו דרגה 3. מה התוכנית?',a:[['סטרואידים לשבוע, ומפסיקים כשיש שיפור.',0,'הפסקה מהירה מדי. ההנחיה: להוריד בהדרגה, לאורך 4 עד 6 שבועות לפחות.'],['מחכים לתוצאת הקולונוסקופיה לפני שמטפלים.',0,'בדרגה 3 לא מעכבים טיפול בגלל בדיקה. מבררים ומטפלים במקביל.'],['עוצרים, סטרואידים במינון גבוה, הערכה לאשפוז וגסטרו.',1,'נכון. פרדניזון 1 עד 2 מ"ג לק"ג ליום, וירידה הדרגתית לאורך 4 עד 6 שבועות לפחות. אם אין שיפור תוך ימים, שוקלים טיפול מדכא חיסון נוסף.']]}];
+let qi=0,ok=0;
+const SRC='<a href="https://doi.org/10.4143/crt.2020.790" target="_blank" rel="noopener">Tang 2021</a>',ASC='<a href="https://doi.org/10.1200/JCO.21.01440" target="_blank" rel="noopener">ASCO 2021</a>',MAH='<a href="https://doi.org/10.1016/j.jacc.2018.02.037" target="_blank" rel="noopener">Mahmood 2018</a>';
+const names=['הבלם','הגוף','הזמן','המקרה','הפרומפט'];
+$('#nav').innerHTML=names.map((n,k)=>`<button data-k="${k}">${n}</button>`).join('');$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
+const nxt=(k,x)=>`<button class="go" data-go="${k}">${x} ←</button>`;
+const brakeTxt=()=>brake<.15?'הבלם סגור. תאי T רואים את הגידול, אבל לא תוקפים.':brake<.62?'הבלם משתחרר. תאי T תוקפים את הגידול.':'אותם תאים תוקפים גם רקמה בריאה. <b style="color:var(--hot);font-weight:500">זו תופעת הלוואי.</b>';
+const weekTxt=()=>{const L=O.filter(o=>o.w<=week).sort((a,b)=>b.w-a.w);return L.length?`האחרון שנדלק: <b style="color:var(--hot);font-weight:500">${L.filter(o=>Math.ceil(o.w)===Math.ceil(L[0].w)).map(o=>o.n).join(' ו')}</b>`:'עדיין שקט. גררו קדימה.'};
+function draw(){let h='';
+ if(sc===0)h=`<div class="k">לומדה לרופאים · תופעות לוואי של אימונותרפיה</div><h1>כשהבלם <b>משתחרר</b></h1><p>לתאי T יש בלם טבעי. מעכבי נקודות בקרה משחררים אותו. הזיזו וראו מה קורה.</p><input id="br" type="range" min="0" max="100" value="${brake*100}" aria-label="שחרור הבלם"><div class="ends"><span>בלם סגור</span><span>בלם משוחרר</span></div><div class="live" id="lv">${brakeTxt()}</div>${nxt(1,'איפה זה פוגע')}`;
+ if(sc===1){const o=sel===null?null:O[sel];h=o?`<div class="k">${o.n}</div><p class="q" style="margin-top:.6rem">${o.say}</p><dl><dt>מה בודקים</dt><dd>${o.chk}</dd><dt class="h">מתי זה דחוף</dt><dd>${o.red}</dd></dl><small>${o.id==='heart'?'שכיחות: '+MAH+'.':'לפי '+ASC+', בניסוח מקוצר.'}</small><br>${nxt(2,'מתי זה מופיע')}`:`<div class="k">שבעה מקומות לזכור</div><h1>מה המטופל <b>אומר</b></h1><p>לחצו על איבר. אפשר לגרור כדי לסובב את הגוף.</p><p>רוב המטופלים לא יגידו "תופעת לוואי". הם יגידו משהו קטן, ויסבירו אותו לבד.</p>`}
+ if(sc===2)h=`<div class="k">שבועות מתחילת הטיפול</div><h1>כל איבר <b>בזמן שלו</b></h1><div>שבוע <span id="wk">${week}</span></div><input id="wr" type="range" min="0" max="16" step="1" value="${week}" aria-label="שבוע"><div class="ends"><span>0</span><span>16</span></div><div class="live" id="lv" style="min-height:3rem">${weekTxt()}</div><p style="margin-top:1rem">זה חציון: מחצית מהמקרים מופיעים מאוחר יותר. יש תופעות שמופיעות חודשים אחרי, גם אחרי סיום הטיפול.</p><small>ניבולומאב 1 + איפילימומאב 3 מ"ג/ק"ג: ${SRC}. לב: ${MAH}, כלל המעכבים. במשטרים אחרים הזמנים שונים.</small><br>${nxt(3,'עכשיו אתם')}`;
+ if(sc===3){if(qi<Q.length){const q=Q[qi];h=`<div class="k">המקרה של דנה · החלטה ${qi+1} מתוך ${Q.length}</div><p class="q" style="margin-top:.7rem">${q.q}</p><p>${q.s}</p><div id="ops">${q.a.map((a,k)=>`<button class="opt" data-a="${k}">${a[0]}</button>`).join('')}</div><div id="fb"></div>`}
+  else h=`<div class="k">סוף המקרה · ${ok} מתוך ${Q.length} בניסיון ראשון</div><h1>השאלה <b>שעשתה את ההבדל</b></h1><p>"כמה, מעבר לרגיל אצלך?" שאלה אחת הפכה "קצת שלשול" לדרגה, ואת הדרגה לתוכנית.</p><p>דנה היא דמות בדויה. הדרגות לפי CTCAE, הטיפול לפי ${ASC}.</p>${nxt(4,'איך בנו את זה')} <button class="opt" style="width:auto;display:inline-block;margin-right:.6rem" data-re="1">שוב</button>`}
+ if(sc===4)h=`<div class="k">כל הלומדה נבנתה בקוד מהפרומפט הזה</div><h1>הפרומפט <b>גלוי</b></h1><pre tabindex="0"></pre><button class="go" style="margin-top:0" id="cp">העתקת הפרומפט</button><p style="margin-top:1rem;font-size:1.12rem">החליפו את הנושא בתחום שלכם, ובקשו ממנו מקור לכל מספר.</p><div class="src">מקורות: ${ASC} · ${SRC} · ${MAH}<br>דוגמה ללימוד, לא הנחיה קלינית. הלומדה נבנתה בבינה מלאכותית ועדיין לא נבדקה על ידי רופא/ה מהתחום.</div>`;
+ ui.innerHTML='<div>'+h+'</div>';ui.scrollTop=0;if(sc===4)ui.querySelector('pre').textContent=$('#prompt').textContent.trim();
+ document.querySelectorAll('#nav button').forEach((b,k)=>k===sc?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));chipState()}
+function go(k){sc=k;if(k===1)sel=null;if(k===3){qi=0;ok=0;grade=Q[0].g}draw()}
+let first=true;
+ui.addEventListener('input',e=>{if(e.target.id==='br'){brake=e.target.value/100;$('#lv').innerHTML=brakeTxt()}if(e.target.id==='wr'){week=+e.target.value;$('#wk').textContent=week;$('#lv').innerHTML=weekTxt();chipState()}});
+ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)return go(+b.dataset.go);if(b.dataset.re)return go(3);
+ if(b.id==='cp'){navigator.clipboard.writeText($('#prompt').textContent.trim()).then(()=>{b.textContent='הועתק ✓'},()=>{const r=document.createRange();r.selectNodeContents(ui.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='הטקסט מסומן, אפשר להעתיק'});return}
+ if(b.dataset.nq){qi++;first=true;if(qi<Q.length)grade=Q[qi].g;else grade=0;return draw()}
+ if(b.dataset.a){const a=Q[qi].a[+b.dataset.a];b.classList.add(a[1]?'y':'n');b.disabled=true;if(a[1]){if(first)ok++;document.querySelectorAll('#ops .opt').forEach(x=>x.disabled=true)}else first=false;
+  $('#fb').innerHTML=`<div class="fb" style="${a[1]?'':'border-color:var(--hot)'}">${a[2]}</div>`+(a[1]?`<button class="go" data-nq="1">${qi<Q.length-1?'ממשיכים':'סיום'} ←</button>`:'');$('#fb').scrollIntoView({block:'nearest'})}});
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,rotT];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag)rotT=drag[1]+(e.clientX-drag[0])*.009});['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>drag=null));
+addEventListener('resize',size);size();{const h=+location.hash.slice(1);if(h>1&&h<6){go(h-1);morph=1}else draw()}requestAnimationFrame(frame);
+</script></body></html>
