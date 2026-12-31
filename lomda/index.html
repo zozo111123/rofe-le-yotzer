@@ -30,6 +30,7 @@ dl{margin:0 0 .8rem}dt{color:var(--ac);font-size:1.05rem;font-weight:500}dd{marg
 pre{white-space:pre-wrap;font:300 1.1rem/1.6 Heebo,sans-serif;background:#1a1511;border:1px solid rgba(236,233,226,.14);border-radius:14px;padding:1.1rem 1.3rem;margin:0 0 .8rem;max-height:34vh;overflow:auto;scrollbar-width:thin}
 #wk{font:400 3.4rem/1 'Frank Ruhl Libre',serif;color:var(--ac)}
 @media (max-aspect-ratio:1/1){html{font-size:clamp(12px,3.35vw,19px)}#ui{top:41dvh;width:100%;height:calc(59dvh - 4.6rem);padding:.6rem 1.5rem 1rem}#ui>div{margin:0}h1{font-size:2.6rem}#nav{gap:0}#nav button{padding:.6rem .8rem}.live{min-height:5rem}}
+@media (min-aspect-ratio:1/1) and (max-width:900px){html{font-size:clamp(8.5px,min(1.62vw,2.2vh),14px)}#ui{padding:1.2rem 1.8rem .6rem .6rem;scrollbar-width:none}h1{font-size:3rem;margin:.3rem 0 .6rem}p{margin-bottom:.6rem}.live{min-height:4.4rem}.ends{margin-bottom:.5rem}pre{max-height:27vh}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas><main id="ui" aria-live="polite"></main><div id="chips"></div><nav id="nav" aria-label="מסכי הלומדה"></nav>
@@ -107,7 +108,7 @@ for(let k=0;k<14;k++)bump.push([rnd()*TAU,2*rnd()-1]);
 const CS=new Float32Array(N*3);for(let i=0;i<N;i++){const v=2*rnd()-1,a=rnd()*TAU,q=Math.sqrt(1-v*v);CS[i*3]=Math.cos(a)*q;CS[i*3+1]=v;CS[i*3+2]=Math.sin(a)*q}
 /* ---- state ---- */
 let W,H,D,S,sc=0,brake=0,bS=0,sel=null,week=0,wS=0,grade=0,gS=0,rotY=.35,rotT=.35,drag=null,morph=0,t0=performance.now(),heat=O.map(()=>0),tNow=0;
-function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const r=parseFloat(getComputedStyle(document.documentElement).fontSize),pt=W<=H;S=pt?{x:W/2,y:H*.215,w:W,h:H*.41}:{x:W*.28,y:(H-4.6*r)/2,w:W*.54,h:H-4.6*r};S.k=Math.min(S.h*.455,S.w*.6);place()}
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const r=parseFloat(getComputedStyle(document.documentElement).fontSize),pt=W<=H;S=pt?{x:W/2,y:H*.215,w:W,h:H*.41}:{x:W*.28,y:(H-4.6*r)/2,w:W*.54,h:H-4.6*r};S.k=Math.min(S.h*.455,S.w*.47);place()}
 const pr=(x,y,z)=>{const p=3.4/(3.4-z);return[S.x+x*S.k*p,S.y-y*S.k*p,p]};
 const CT=Array.from({length:TC},(_,k)=>({a:k*GA,c:[0,0]}));
 function cells(t){const kick=sm((bS-.08)/.5),spill=sm((bS-.6)/.4);
